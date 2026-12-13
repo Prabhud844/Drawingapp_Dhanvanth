@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step 05 GitHub Connection</title><style>:root{--ink:#2B2160;--bg:#FFF8EC;--card:#fff;--line:#EFE6D6;--ok:#11806A;--okw:#E5FAF3;--bad:#C0392B;--badw:#FFE6E3;--part:#A66A00;--partw:#FFF3D6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ECE8FF;--bg:#17132E;--card:#221C40;--line:#3A3260;--okw:#123A2F;--badw:#3D1820;--partw:#3A2C0C;--ok:#7FE0C4;--bad:#FF9AAB;--part:#FFD27A}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,sans-serif}.w{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:24px 0 8px}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+code{font:13px Consolas,monospace;overflow-wrap:anywhere}.b{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px}.PASS{background:var(--okw);color:var(--ok)}.FAIL,.BLOCK{background:var(--badw);color:var(--bad)}.PARTIAL{background:var(--partw);color:var(--part)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.g figure{margin:0}.g img{width:100%;border:1px solid var(--line);border-radius:8px}.g figcaption{font-size:12px}ul{padding-left:20px}</style></head><body><div class="w"><h1>Step 05 — GitHub Connection</h1><p>2026-12-13 · Verdict: <span class="b PASS">PASS</span></p>
+<h2>Objective</h2><p>Connect the local DoodleCoach repository to <code>https://github.com/Prabhud844/Drawingapp_Dhanvanth.git</code> as <code>origin</code> without losing local or remote history and without force-pushing.</p>
+<h2>Pre-checks</h2><table><tr><th>Item</th><th>Observed</th></tr>
+<tr><td>Working tree</td><td>Clean (0 changes)</td></tr><tr><td>Branch</td><td><code>main</code> at <code>109a6ae</code>, 2 commits</td></tr>
+<tr><td>Remotes</td><td>None</td></tr><tr><td>Remote <code>main</code></td><td><b>Not empty</b>: <code>3413225</code> "Initial commit" (GitHub-generated, one file: <code>README.md</code> = "# Drawingapp_Dhanvanth")</td></tr>
+<tr><td>Common ancestor</td><td>None (unrelated histories); both sides add <code>README.md</code></td></tr></table>
+<h2>Reconciliation (no force push)</h2><ol>
+<li><code>git remote add origin https://github.com/Prabhud844/Drawingapp_Dhanvanth.git</code></li>
+<li><code>git fetch origin</code></li>
+<li><code>git merge origin/main --allow-unrelated-histories</code>: add/add conflict in <code>README.md</code></li>
+<li>Resolved by keeping the full local project README (<code>git checkout --ours README.md</code>). The remote one-line README stays in history in commit <code>3413225</code>.</li>
+<li>Merge commit <code>03fe10e</code>; working tree clean.</li>
+<li><code>git push -u origin main</code>: <code>3413225..03fe10e main -&gt; main</code> (fast-forward on GitHub)</li></ol>
+<h2>Verification</h2><table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>Local <code>main</code> = <code>origin/main</code> after fetch</td><td><code>03fe10e4798500e789963c2680ee92ce47b4ba6a</code> on both <span class="b PASS">PASS</span></td></tr>
+<tr><td><code>git ls-remote origin refs/heads/main</code></td><td><code>03fe10e4…</code> <span class="b PASS">PASS</span></td></tr>
+<tr><td>File served by GitHub at that commit</td><td><code>raw.githubusercontent.com/…/03fe10e/app/src/main/assets/www/app.js</code> → HTTP 200 <span class="b PASS">PASS</span></td></tr>
+<tr><td>Tracking</td><td><code>main</code> tracks <code>origin/main</code></td></tr>
+<tr><td>History preserved</td><td><code>8920047</code>, <code>109a6ae</code> (local) and <code>3413225</code> (remote) are all ancestors of <code>03fe10e</code></td></tr></table>
+<h2>What is and is not on GitHub</h2><ul>
+<li>Pushed: source, Gradle files, tools (validator, smoke test), docs, <code>PROJECT_AUDIT</code> reports and evidence screenshots, <code>FINAL_DELIVERY/APK/SHA256SUM.txt</code>.</li>
+<li>Not pushed (by <code>.gitignore</code>): APK files, build output, <code>local.properties</code>, keystores, <code>_baseline_original/</code> and <code>_checkpoint*/</code> folders (kept on disk, untouched).</li></ul>
+<h2>Risks / notes</h2><ul>
+<li><b>The repository is publicly readable</b> (anonymous raw download succeeded). Commit metadata includes the author name/email configured for this repo. If it should be private, change its visibility in GitHub settings.</li>
+<li>The GitHub CLI (<code>gh</code>) is not installed. Verification used git and raw HTTPS.</li>
+<li>No application code or UI was changed in this step.</li></ul>
+<h2>Next steps</h2><ul><li>Optionally set the repo to private.</li><li>Upload the signed APK as a GitHub Release when a release keystore is available (APKs are git-ignored by design).</li></ul></div></body></html>

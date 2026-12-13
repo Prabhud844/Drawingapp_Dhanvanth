@@ -37,7 +37,7 @@ a{color:var(--nt)}
 <tr><td>Latest APK</td><td><code>app-debug.apk</code> 1.2.0 · <code>78DF94AB…700C4AC7</code> · matches source; full regression</td><td>Step 04</td></tr>
 <tr><td>Content</td><td>40 lessons / 200 steps / 120 questions / 377 codes: PASS</td><td>Step 00</td></tr>
 <tr><td>Open defects</td><td>0 × P0 · open: P1-04 physical device, release signing · P2-06 doc note · P3-03/04/06</td><td>Step 04</td></tr>
-<tr><td>Git</td><td>Local <code>main</code>, no remote</td><td>Step 02</td></tr>
+<tr><td>Git</td><td><code>main</code> tracks <code>origin/main</code> (GitHub, public), head <code>03fe10e</code> + report commit</td><td>Step 05</td></tr>
 <tr><td>Implementation gate</td><td>Stages 1–4 delivered; device-only checks open</td><td>Step 04</td></tr>
 </table></div>
 
@@ -52,6 +52,7 @@ a{color:var(--nt)}
 <tr><td>02</td><td>2026-12-13</td><td><a href="Step_02_Git_and_Checkpoint_Report.html">Step_02_Git_and_Checkpoint_Report.html</a></td><td>Local Git + checkpoint</td><td><span class="b PASS">PASS</span></td></tr>
 <tr><td>03</td><td>2026-12-13</td><td><a href="Step_03_Features_and_Redesign_Report.html">Step_03_Features_and_Redesign_Report.html</a></td><td>A–E flow, features, redesign, defect fixes</td><td><span class="b PASS">PASS</span></td></tr>
 <tr><td>04</td><td>2026-12-13</td><td><a href="Step_04_Build_and_Test_Report.html">Step_04_Build_and_Test_Report.html</a></td><td>Build, lint, install, full regression</td><td><span class="b PASS">PASS</span></td></tr>
+<tr><td>05</td><td>2026-12-13</td><td><a href="Step_05_GitHub_Connection_Report.html">Step_05_GitHub_Connection_Report.html</a></td><td>GitHub remote connected, history reconciled, pushed</td><td><span class="b PASS">PASS</span></td></tr>
 </table></div>
 
 <h2>Step log</h2>
@@ -95,6 +96,8 @@ git status                                     → not a git repository</pre>
 <div class="card" id="step-02"><h3>Step 02: Git and checkpoint</h3><p>Local repo <code>main</code>, no remote. Checkpoint <code>_checkpoint_step01_working_20261213/</code> with the Step 01 APK. <b>Verdict:</b> <span class="b PASS">PASS</span></p></div>
 <div class="card" id="step-03"><h3>Step 03: Guided lessons, features and redesign</h3><p>Real A–E screens, drawing tools (colours, sizes, eraser, undo/redo), confirm-before-save photos, Progress tab, number-word parent gate, subtitles, original "Pip" design system. Fixed P0-02, P2-01..04, P3-01, P3-02, P3-05, plus 2 bugs found in testing. Content unchanged (40/200/120/377). <b>Verdict:</b> <span class="b PASS">PASS</span></p></div>
 <div class="card" id="step-04"><h3>Step 04: Build and full regression</h3><p>Clean build and lint (0 errors). APK 1.2.0 <code>78DF94AB…700C4AC7</code>. Emulator WebView suite 23/23, headless Edge 23/23, native gallery and camera round trips PASS, 0 FATAL. Not verified: spoken audio (no offline English voice on the emulator), physical devices, signed release. <b>Verdict:</b> <span class="b PASS">PASS</span> (device-only items remain open)</p></div>
+
+<div class="card" id="step-05"><h3>Step 05: GitHub connection</h3><p>Remote <code>origin</code> = <code>https://github.com/Prabhud844/Drawingapp_Dhanvanth.git</code>. The remote held a GitHub "Initial commit" (README only), which was merged with <code>--allow-unrelated-histories</code> (kept the local README). Pushed <code>3413225..03fe10e</code> with no force. Local and GitHub <code>main</code> = <code>03fe10e</code>. The repository is public. <b>Verdict:</b> <span class="b PASS">PASS</span></p></div>
 
 </div>
 </body>
