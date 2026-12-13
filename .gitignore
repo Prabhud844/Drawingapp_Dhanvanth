@@ -11,3 +11,8 @@ keystore.properties
 _checkpoint*/
 _baseline_original/
 *.apk
+
+# Versioned release APKs ARE tracked (exception to *.apk above)
+!releases/**/*.apk
+# local test scratch
+*.tmp

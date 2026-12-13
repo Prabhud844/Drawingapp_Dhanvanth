@@ -1,4 +1,18 @@
-# DoodleCoach 1.1.0 — Android offline drawing coach
+# Dhanvanth Drawing
+
+Offline Android drawing coach for children aged 3–8. Pip the pencil buddy shows each picture step by step, the child draws with a finger (or on paper and takes a photo), and gets kind, one-tip feedback. **No internet, no ads, no tracking.**
+
+* **Download:** [GitHub Releases](https://github.com/Prabhud844/Drawingapp_Dhanvanth/releases) · versioned APKs also in [`releases/`](releases/)
+* **Install & use:** [docs/INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md) · [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+* **Developers:** [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) · [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md) · [CHANGELOG.md](CHANGELOG.md)
+* **Compatibility & limits:** [docs/DEVICE_COMPATIBILITY.md](docs/DEVICE_COMPATIBILITY.md) · [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) · [docs/PRIVACY_AND_SECURITY.md](docs/PRIVACY_AND_SECURITY.md)
+* **Audit trail:** [PROJECT_AUDIT/Dhanvanth_Drawing_Master_Audit_Report.html](PROJECT_AUDIT/Dhanvanth_Drawing_Master_Audit_Report.html)
+
+> Development name: *DoodleCoach* (package id `com.doodlecoach.app` is kept so updates preserve each child's data). The historical notes below describe the original 1.1.0 design.
+
+---
+
+## Original design notes (DoodleCoach 1.1.0)
 
 DoodleCoach is an original, offline-first Android drawing-learning app for children. It borrows the broad learning pattern of guided drawing apps, but uses its own lesson text, vector drawings, interface and brand. It does not include Simply Draw's proprietary lesson videos, artwork, branding or source code.
 
