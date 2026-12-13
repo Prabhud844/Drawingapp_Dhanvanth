@@ -1,0 +1,2 @@
+avd	android	api	screen	density	webview	smoke	persist	airplane	lifecycle	fatal	boot_s
+DD_API36_Fold	16	36	1272x2772	480	com.google.android.webview, 133.0.6943.137	ERROR	FAIL	FAIL	FAIL		355

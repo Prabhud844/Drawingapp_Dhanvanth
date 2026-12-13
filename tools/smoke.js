@@ -207,7 +207,7 @@ const SPEECH_OFF = `(function(){window.__say=[];var v=window.Voice;var o=v.say;v
     if (r[0] !== 2 || customs.indexOf("mine-2") < 0 || customs.indexOf("mine-1") >= 0) throw new Error(JSON.stringify([r, customs])); return "dog stars 2; unsafe emoji lesson rejected; " + customs.join(",");
   });
   await check("19 Phone check + lesson word audit run", async () => {
-    await click('[data-act="selftest"]'); await sleep(2500); await click('[data-act="audit"]'); await sleep(300);
+    await click('[data-act="selftest"]'); await waitFor(`/Network:/.test(document.querySelector("#report").textContent)`, 20000); await click('[data-act="audit"]'); await sleep(300);
     const rep = await ev(`document.querySelector("#report").textContent`); await shot("21-phone-check");
     if (!/sentences are short/.test(rep)) throw new Error(rep.slice(0, 200)); return rep.split("\n")[0];
   });

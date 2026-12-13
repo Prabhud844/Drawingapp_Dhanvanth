@@ -11,7 +11,7 @@ ADB=${ADB:-/e/Project/Tools/Android/platform-tools/adb.exe}; [ -x "$ADB" ] || AD
 EMU=$SDK/emulator/emulator.exe
 AVDM=$SDK/cmdline-tools/latest/bin/avdmanager.bat
 export JAVA_HOME=${JAVA_HOME:-"C:/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot"}
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/.." && pwd -W)
 APK=$1; OUT=$2; shift 2
 PROFILES=("$@")
 if [ ${#PROFILES[@]} -eq 0 ]; then PROFILES=(
@@ -75,6 +75,7 @@ for P in "${PROFILES[@]}"; do
   "$ADB" shell settings put system user_rotation 0; sleep 2
   "$ADB" shell input keyevent KEYCODE_HOME; sleep 2; "$ADB" shell am start -n com.doodlecoach.app/.MainActivity >/dev/null; sleep 3
   LIFE=$(node "$ROOT/automation/cdp-eval.js" 'document.querySelectorAll(".card").length>0?"PASS":"FAIL"' 2>/dev/null); [ -z "$LIFE" ] && LIFE=FAIL
+  "$ADB" shell input keyevent KEYCODE_HOME; sleep 3; "$ADB" shell input swipe 540 1800 540 400 400; sleep 3; "$ADB" exec-out screencap -p > "$D/04-launcher-drawer.png"
   "$ADB" logcat -d > "$D/logcat.txt"; FATAL=$(grep -c "FATAL EXCEPTION" "$D/logcat.txt")
   grep -E "chromium|DhanvanthDrawing" "$D/logcat.txt" | grep -iE "error|uncaught" > "$D/js-errors.txt"
   printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$AVD" "$REL" "$API" "$SIZE" "$DENS" "$WV" "$SMOKE" "$PERSIST" "$AIR" "$LIFE" "$FATAL" "$BOOT" | tee -a "$SUMMARY"

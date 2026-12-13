@@ -1,0 +1,4 @@
+PASS 01 Home shows 40 lessons, hero, categories, tabs — [40,true,9,4]
+PASS 02 Category filter (Animals = 9) and level filter — Animals 9, Medium 4
+PASS 03 Screen A intro: preview, mode choice, voice line — said: Let's draw Happy Cat together!
+PASS 04 Screen B demo: plays, pause/resume, progress, captions — Step 2 of 6 · ▶Resume→⏸Pause

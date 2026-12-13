@@ -1,0 +1,26 @@
+12-13 23:19:24.342  2828  2828 E chromium: [1213/231924.342088:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+12-13 23:19:56.634  2709  2763 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:19:56.639  2709  2763 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:19:56.643  2709  2763 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:19:56.651  2709  2763 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:19:56.661  2709  2780 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-13 23:20:46.170  3739  3829 E chromium: [1213/232046.170318:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-13 23:20:46.933  3739  3842 E chromium: [ERROR:simple_backend_impl.cc(758)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.doodlecoach.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-13 23:20:46.936  3739  3866 E chromium: [ERROR:disk_cache.cc(216)] Unable to create cache
+12-13 23:20:46.964  3739  3837 E chromium: [ERROR:simple_backend_impl.cc(758)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.doodlecoach.app/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-13 23:20:46.969  3739  3866 E chromium: [ERROR:disk_cache.cc(216)] Unable to create cache
+12-13 23:21:23.844  3849  3895 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:21:23.854  3849  3895 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:21:23.865  3849  3895 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:21:23.875  3849  3895 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:22:17.790  5023  5057 E chromium: [1213/232217.789975:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-13 23:22:34.654  5061  5088 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:22:34.659  5061  5088 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:22:34.665  5061  5088 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:22:34.672  5061  5088 E chromium: [ERROR:font_unique_name_lookup_android.cc(223)] Received platform font handle invalid, fd: -1
+12-13 23:22:38.562  4269  4445 W FontLog : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+12-13 23:22:57.529  4269  5487 W FontLog : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+12-13 23:22:58.689  4269  5466 W FontLog : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+12-13 23:23:26.182  4269  4886 W GLSUser : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+12-13 23:23:41.975  5311  5460 W BugleNetwork: 	at org.chromium.net.impl.CronetBidirectionalStream.onError(PG:27)
+12-13 23:23:41.981  5311  5460 W BugleNetwork: 	at org.chromium.net.impl.CronetBidirectionalStream.onError(PG:27)

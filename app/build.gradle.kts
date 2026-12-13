@@ -14,7 +14,7 @@ android {
         minSdk = 26                            // Android 8.0+
         targetSdk = 36                         // verify current Play Console requirement before submission
         versionCode = 4
-        versionName = "1.2.1"
+        versionName = "1.2.0"
     }
 
     // Release signing: create keystore.properties next to settings.gradle.kts (never commit it)

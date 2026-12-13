@@ -1,0 +1,30 @@
+PASS 01 Home shows 40 lessons, hero, categories, tabs — [40,true,9,4]
+PASS 02 Category filter (Animals = 9) and level filter — Animals 9, Medium 4
+PASS 03 Screen A intro: preview, mode choice, voice line — said: Let's draw Happy Cat together!
+PASS 04 Screen B demo: plays, pause/resume, progress, captions — Step 2 of 6 · ▶Resume→⏸Pause
+PASS 05 Demo → lesson (watch mode, step 1, animated guide) — Step 1 of 6
+PASS 06 My turn: tools (6 colours, 3 sizes, eraser, undo, redo, clear) — [6,3,true,true]
+PASS 07 Drawing + undo/redo + colour + size — ink pixels sampled: 11269
+PASS 08 Check drawing → encouraging PASS feedback + star — 🎉 YES!That looks just like the picture!You got a star!
+PASS 09 Eraser removes ink; failed check is kind (step 2) — 💡 Ready?Put your finger on the green dot. Now draw!
+PASS 10 Navigate steps to finish → celebration screen, stars, art saved — Well done! · stars 0
+PASS 11 Screen C photo intro (honest wording) → Screen D camera staging — camera staging shown
+PASS 12 Gallery pick → Screen E preview (quality chips), nothing saved yet — ✓ Light, ✓ Focus, ✓ Lines found
+PASS 13 Retake then use → saved exactly once → compare with 3 Yes/Almost questions — photos saved: 1
+PASS 14 My Art: drawing + photo, filter, viewer, delete — all 2, photos 1, after delete 0
+PASS 15 Progress dashboard: ring, 8 worlds, achievements — ["1",8,1,11]
+PASS 16 Parent gate: wrong code rejected, number-word code accepted — code five · zero · four → rejected wrong, accepted right
+PASS 17 Settings: subtitles, voice, age, big buttons persist — big+subtitles saved
+PASS 18 Restore from backup JSON merges progress and custom lesson — dog stars 2; unsafe emoji lesson rejected; mine-2
+FAIL 19 Phone check + lesson word audit run — ⚠️ Voice: no-english (native) No offline English voice is installed
+✅ Lessons: 41 lessons, all shapes OK
+✅ Kid words: all short
+✅ Shape prototype check: 100% on generated test strokes (not real-child 
+PASS 20 Lesson Maker opens; Back returns — back to grown-ups
+PASS 21 Paper mode lesson + Almost jumps back to step — Step 1 of 5 · on paper 📝
+PASS 22 Back navigation stack (lesson → intro → home) — ok
+PASS 23 Voice teacher spoke one instruction at a time — 29 lines spoken
+PASS 24 Branding: Dhanvanth Drawing title, home wordmark, About version — Dhanvanth DrawingVersion 1.2.0 · 41 lessons · works offline · no ads
+PASS 25 Parent can disable the photo step — photo step hidden when disabled
+
+24/25 checks passed

@@ -882,7 +882,7 @@
     try { if (window.DC && DC.clearTemp) DC.clearTemp(); } catch (er) { }
     Store.clearAll(function () { S.progress = {}; S.customs = []; S.ink = {}; S.settings = copy(DEF); applySettings(); toast("Everything erased"); stack = []; nav("home"); });
   };
-  function appVersion() { try { if (window.DC && DC.appVersion) return DC.appVersion(); } catch (e) { } return "1.2.1"; }
+  function appVersion() { try { if (window.DC && DC.appVersion) return DC.appVersion(); } catch (e) { } return "1.2.0"; }
   function copy(o) { return JSON.parse(JSON.stringify(o)); }
 
   /* --- backup / restore --- */
