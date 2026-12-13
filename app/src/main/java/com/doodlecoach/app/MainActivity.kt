@@ -326,7 +326,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        const val TAG = "DoodleCoach"
+        const val TAG = "DhanvanthDrawing"
         val ASSET_HOST: String = WebViewAssetLoader.DEFAULT_DOMAIN
     }
 }

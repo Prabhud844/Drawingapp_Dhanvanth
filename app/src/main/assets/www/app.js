@@ -1,4 +1,4 @@
-/* DoodleCoach - screens and lesson flow. Works in the Android WebView (window.DC bridge)
+/* Dhanvanth Drawing (formerly DoodleCoach) - screens and lesson flow. Works in the Android WebView (window.DC bridge)
  * and in any browser (for testing). No network use at all. */
 (function () {
   "use strict";
@@ -175,6 +175,7 @@
     });
     var doneN = allLessons().filter(function (l) { return prog(l.id).completed; }).length, cont = continueLesson();
     view.innerHTML =
+      '<div class="brand">Dhanvanth <span>Drawing</span></div>' +
       '<div class="hello">' + mascot(70, "wave") + '<div><div class="hi">Hi, artist!</div><div class="sub">What shall we draw today?</div></div>' +
       '<div class="pill star-pill">★ ' + totalStars() + "</div></div>" +
       (cont && !homeF.q && homeF.cat === "All" ? '<button class="hero" data-act="open" data-id="' + esc(cont.l.id) + '" style="--cc:' + catColor(cont.l.c) + '">' +
@@ -555,7 +556,7 @@
         s[1].map(function (c) { var p = Shapes.parse(c); return '<path d="' + Shapes.d(p) + '" fill="' + (p.fill ? "#FF6B5B" : "none") + '" stroke="#FF6B5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'; }).join("") +
         '</g><text x="10" y="' + (cell + 22) + '" font-size="17" fill="#2B2160">' + (i + 1) + ". " + esc(s[0]) + "</text></g>";
     });
-    App.saveFile("DoodleCoach-" + l.id + "-worksheet.svg", "image/svg+xml", out + "</svg>");
+    App.saveFile("Dhanvanth-Drawing-" + l.id + "-worksheet.svg", "image/svg+xml", out + "</svg>");
   };
 
   /* ------------------------------------------------------------------ FINISH (celebration) */
@@ -618,7 +619,7 @@
     view.innerHTML = topBar("📸 Photo time") +
       '<div class="photo-hero"><div class="cam-ill">📷</div>' + mascot(74, "wave") + "</div>" +
       bubble("Show me your paper drawing!", "wave") +
-      '<div class="note">DoodleCoach checks the <b>light</b>, the <b>focus</b> and <b>where your lines are</b>. It can\'t tell what you drew — <b>you decide!</b> The photo stays on this phone.</div>' +
+      '<div class="note">Dhanvanth Drawing checks the <b>light</b>, the <b>focus</b> and <b>where your lines are</b>. It can\'t tell what you drew — <b>you decide!</b> The photo stays on this phone.</div>' +
       '<div class="stack"><button class="big primary" data-act="camera">📸 Take a photo</button><button class="big soft" data-act="gallery">🖼️ Choose from gallery</button>' +
       '<button class="big ghostbtn" data-act="photoskip">Not now</button></div>';
     speak("Show me your paper drawing!", { once: true });
@@ -759,7 +760,7 @@
   ACT.artsave = function (d) {
     var r = (SCREENS.art.list || []).filter(function (x) { return x.id === d.id; })[0]; if (!r) return;
     var blob = r.blob || (r.data ? Store.dataURLToBlob(r.data) : null); if (!blob) return toast("Could not save.");
-    App.saveFile("DoodleCoach-" + (r.lessonId || "art") + "-" + r.id + ".jpg", "image/jpeg", blob, function (ok) { if (ok) toast("✅ Saved"); });
+    App.saveFile("Dhanvanth-Drawing-" + (r.lessonId || "art") + "-" + r.id + ".jpg", "image/jpeg", blob, function (ok) { if (ok) toast("✅ Saved"); });
   };
   ACT.artdel = function (d, el) {
     if (!el.dataset.sure) { el.dataset.sure = "1"; el.textContent = "Tap again to delete"; return; }
@@ -844,9 +845,10 @@
       "<div class='row'><button class='primary' data-act='export' data-photos='0'>Save backup</button><button class='soft' data-act='export' data-photos='1'>Backup + photos</button><button class='soft' data-act='import'>Restore</button></div>" +
       "<div><button class='soft' data-act='trim'>Delete oldest 50 pictures</button></div></div>" +
       "<h2>🩺 Phone check</h2><div class='list'><div class='row'><button class='primary' data-act='selftest'>Run phone check</button><button class='soft' data-act='audit'>Check lesson words</button></div><div id='report' class='mono' style='display:block'></div></div>" +
-      "<h2>🔒 Privacy</h2><div class='note'>DoodleCoach has <b>no internet permission</b>. Drawings and photos stay on this phone. No ads, no tracking, no accounts. The photo check looks at light, focus and pencil lines only — it does not recognise what was drawn.</div>" +
+      "<h2>🔒 Privacy</h2><div class='note'>Dhanvanth Drawing has <b>no internet permission</b>. Drawings and photos stay on this phone. No ads, no tracking, no accounts. The photo check looks at light, focus and pencil lines only — it does not recognise what was drawn.</div>" +
       "<div class='list'><div><label>Erase everything<div class='sub'>Stars, photos, lessons you made</div></label><button class='danger' data-act='erase'>Erase</button></div></div>" +
-      "<p class='muted center'>DoodleCoach 1.2 · " + allLessons().length + " lessons</p>";
+      "<h2>ℹ️ About</h2><div class='list'><div><label>Dhanvanth Drawing<div class='sub'>Version " + esc(appVersion()) + " · " + allLessons().length + " lessons · works offline · no ads</div></label></div></div>" +
+      "<p class='muted center'>Dhanvanth Drawing " + esc(appVersion()) + "</p>";
     ["rate", "pitch"].forEach(function (k) { var el = $("#" + k); el.addEventListener("change", function () { S.settings[k] = +el.value; saveSettings(); speak("Hello! Let's draw!", { once: true }); }); });
     Store.stats(function (st) {
       var el = $("#stor"); if (!el) return;
@@ -880,16 +882,17 @@
     try { if (window.DC && DC.clearTemp) DC.clearTemp(); } catch (er) { }
     Store.clearAll(function () { S.progress = {}; S.customs = []; S.ink = {}; S.settings = copy(DEF); applySettings(); toast("Everything erased"); stack = []; nav("home"); });
   };
+  function appVersion() { try { if (window.DC && DC.appVersion) return DC.appVersion(); } catch (e) { } return "1.2.1"; }
   function copy(o) { return JSON.parse(JSON.stringify(o)); }
 
   /* --- backup / restore --- */
   ACT["export"] = function (d) {
     var withPhotos = d.photos === "1";
     toast("Making backup…", 4000);
-    var data = { app: "DoodleCoach", format: 1, at: Date.now(), settings: S.settings, progress: S.progress, customs: S.customs, art: [] };
+    var data = { app: "DhanvanthDrawing", format: 1, version: appVersion(), at: Date.now(), settings: S.settings, progress: S.progress, customs: S.customs, art: [] };
     var finish = function () {
       var json = JSON.stringify(data);
-      App.saveFile("DoodleCoach-backup-" + new Date().toISOString().slice(0, 10) + ".json", "application/json", json, function (ok) {
+      App.saveFile("Dhanvanth-Drawing-backup-" + new Date().toISOString().slice(0, 10) + ".json", "application/json", json, function (ok) {
         if (ok) { S.settings.lastBackup = Date.now(); saveSettings(); toast("✅ Backup saved"); }
       });
     };
@@ -916,8 +919,8 @@
       var f = inp.files && inp.files[0]; if (!f) return;
       var fr = new FileReader();
       fr.onload = function () {
-        var d; try { d = JSON.parse(fr.result); } catch (e) { return toast("That is not a DoodleCoach backup."); }
-        if (!d || d.app !== "DoodleCoach") return toast("That is not a DoodleCoach backup.");
+        var d; try { d = JSON.parse(fr.result); } catch (e) { return toast("That is not a Dhanvanth Drawing backup."); }
+        if (!d || (d.app !== "DhanvanthDrawing" && d.app !== "DoodleCoach")) return toast("That is not a Dhanvanth Drawing backup."); // older DoodleCoach backups still restore
         if (d.settings) { for (var k in DEF) if (d.settings[k] !== undefined) S.settings[k] = d.settings[k]; saveSettings(); }
         Object.keys(d.progress || {}).forEach(function (id) {
           var a = prog(id), b = d.progress[id] || {};
@@ -1142,6 +1145,7 @@
           var last = null; try { last = JSON.parse(localStorage.getItem("dc_last") || "null"); } catch (er) { }
           if (last && Date.now() - last.at < 20 * 60 * 1000 && last.name === "lesson" && lessonById(last.args.id)) { stack = [{ name: "home", args: {} }]; nav("lesson", last.args); }
           else nav("home");
+          var sp = $("#splash"); if (sp) setTimeout(function () { sp.classList.add("out"); setTimeout(function () { sp.remove(); }, 450); }, 700);
           banner();
           Voice.init(function () { banner(); applySettings(); });
           setTimeout(function () { try { ShapeAI.fit(); } catch (er) { } }, 300);

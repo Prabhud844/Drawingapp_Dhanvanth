@@ -1,0 +1,6 @@
+Success
+    versionName=1.2.0
+1.2.0: marker set, title=DoodleCoach
+Success
+    versionName=1.2.1
+1.2.1 after update: bee={"done":5,"stars":3,"completed":1765600000000,"tries":0} upgradeArt=true title=Dhanvanth Drawing

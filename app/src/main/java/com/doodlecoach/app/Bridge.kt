@@ -152,6 +152,12 @@ class Bridge(private val act: MainActivity) : TextToSpeech.OnInitListener {
     @JavascriptInterface
     fun vibrate(ms: Int) = act.haptic()
 
+    /** versionName from the installed APK, shown in the parent "About" section. */
+    @JavascriptInterface
+    fun appVersion(): String = try {
+        act.packageManager.getPackageInfo(act.packageName, 0).versionName ?: "?"
+    } catch (e: Exception) { "?" }
+
     /** Delete the camera hand-off file once the web app has read it (and on "Erase everything"). */
     @JavascriptInterface
     fun clearTemp() {
@@ -165,7 +171,7 @@ class Bridge(private val act: MainActivity) : TextToSpeech.OnInitListener {
         val tok = UUID.randomUUID().toString()
         val f = File(dir, tok)
         f.writeBytes(ByteArray(0))
-        val safe = name.replace(Regex("[^A-Za-z0-9._ -]"), "_").take(80).ifBlank { "DoodleCoach.dat" }
+        val safe = name.replace(Regex("[^A-Za-z0-9._ -]"), "_").take(80).ifBlank { "Dhanvanth-Drawing.dat" }
         saves[tok] = Pending(f, safe, mime)
         return tok
     }

@@ -1,0 +1,10 @@
+<resources>
+    <!-- Android 12+ system splash: brand colour + launcher icon, then the in-app splash shows the name. -->
+    <style name="Theme.DoodleCoach" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">@color/sun</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSplashScreenBackground">@color/sun</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

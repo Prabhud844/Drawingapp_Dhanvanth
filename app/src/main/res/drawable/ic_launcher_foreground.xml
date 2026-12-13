@@ -1,14 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dhanvanth Drawing launcher foreground (original art): a pencil drawing a rainbow swirl with a star.
+     Everything important sits inside the 66dp adaptive-icon safe zone (centre 54,54). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- paper circle -->
-    <path android:fillColor="#FFFDF7" android:pathData="M54,24a30,30 0,1 1,-0.01 0z" />
-    <!-- smiling face -->
-    <path android:fillColor="#1B2A4A" android:pathData="M44,48m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
-    <path android:fillColor="#1B2A4A" android:pathData="M64,48m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
-    <path android:strokeColor="#1B2A4A" android:strokeWidth="4" android:strokeLineCap="round"
-        android:fillColor="#00000000" android:pathData="M42,59Q54,71 66,59" />
-    <!-- pencil -->
-    <path android:fillColor="#FF6B6B" android:pathData="M64,76L80,60L86,66L70,82Z" />
-    <path android:fillColor="#1B2A4A" android:pathData="M64,76L70,82L60,86Z" />
+    <!-- paper card -->
+    <path android:fillColor="#FFFFFF" android:pathData="M30,28h48a6,6 0,0 1,6 6v40a6,6 0,0 1,-6 6h-48a6,6 0,0 1,-6 -6v-40a6,6 0,0 1,6 -6z" />
+    <!-- rainbow arcs -->
+    <path android:strokeColor="#FF6B5B" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M33,68a21,21 0,0 1,42 0" />
+    <path android:strokeColor="#2EC4A0" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M40,68a14,14 0,0 1,28 0" />
+    <path android:strokeColor="#4DA8FF" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M47,68a7,7 0,0 1,14 0" />
+    <!-- star -->
+    <path android:fillColor="#FFC531" android:strokeColor="#F4A814" android:strokeWidth="1"
+        android:pathData="M36,33l2.2,4.6 5,0.7 -3.6,3.5 0.9,5 -4.5,-2.4 -4.5,2.4 0.9,-5 -3.6,-3.5 5,-0.7z" />
+    <!-- pencil body (diagonal) -->
+    <path android:fillColor="#8A6CFF" android:pathData="M60,62L76,46L84,54L68,70Z" />
+    <path android:fillColor="#FF9F43" android:pathData="M76,46L80,42a2.8,2.8 0,0 1,4 0l4,4a2.8,2.8 0,0 1,0 4L84,54Z" />
+    <path android:fillColor="#FFD9C7" android:pathData="M60,62L68,70L56,74Z" />
+    <path android:fillColor="#2B2160" android:pathData="M58.5,67.5L61.8,70.8L56,74Z" />
 </vector>

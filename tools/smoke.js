@@ -229,6 +229,37 @@ const SPEECH_OFF = `(function(){window.__say=[];var v=window.Voice;var o=v.say;v
     const said = await ev(`window.__say`); const long = said.filter((s) => s.split(/\s+/).length > 14);
     if (!said.length || long.length) throw new Error(JSON.stringify(long)); return said.length + " lines spoken";
   });
+  await check("24 Branding: Dhanvanth Drawing title, home wordmark, About version", async () => {
+    await click('#tabs [data-tab="home"]'); await sleep(300);
+    const r = await ev(`[document.title, (document.querySelector(".brand")||{}).textContent, document.body.innerText.indexOf("DoodleCoach")]`);
+    await click('#tabs [data-tab="grown"]'); await sleep(300);
+    if (await ev(`!!document.querySelector(".keypad")`)) { const w = await ev(`document.querySelector(".gate .code").textContent`), map = ["zero","one","two","three","four","five","six","seven","eight","nine"]; for (const d of w.split(" · ").map((t) => map.indexOf(t.trim()))) await click(`.keypad [data-k="${d}"]`); await sleep(300); }
+    const about = await ev(`(function(){var h=Array.prototype.filter.call(document.querySelectorAll("h2"),function(e){return /About/.test(e.textContent)})[0];return h?h.nextElementSibling.textContent:""})()`);
+    await shot("24-about");
+    if (r[0] !== "Dhanvanth Drawing" || !/Dhanvanth/i.test(r[1] || "") || r[2] !== -1 || !/Version \d/.test(about)) throw new Error(JSON.stringify([r, about])); return about;
+  });
+  await check("25 Parent can disable the photo step", async () => {
+    await click('[data-act="toggle"][data-k="photo"]');
+    const off = await ev(`new Promise(function(r){Store.get("settings",function(e,v){r(v.photo)})})`);
+    await click('[data-act="lockgate"]'); await click('.card[data-id="heart"]'); await click('[data-act="startdraw"]');
+    for (let i = 0; i < 10 && !(await ev(`!!document.querySelector(".finish")`)); i++) { await click('[data-act="next"]'); await sleep(300); }
+    const btn = await ev(`!!document.querySelector('[data-act="photointro"]')`);
+    await ev(`(function(){S_=null;return 1})()`).catch(() => 0);
+    await ev(`new Promise(function(r){Store.get("settings",function(e,v){v.photo=true;Store.put("settings",v,function(){r(1)})})})`);
+    if (off !== false || btn) throw new Error("photo=" + off + " button=" + btn); return "photo step hidden when disabled";
+  });
+  if (process.argv.includes("--all-lessons")) await check("26 All lessons: intro → every step → finish, no errors", async () => {
+    const ids = await ev(`LESSONS.map(function(l){return l.id+":"+l.s.length})`); let steps = 0;
+    for (const it of ids) {
+      const [id, n] = it.split(":");
+      await ev(`(function(){var h=document.querySelector('#tabs [data-tab="home"]');h.click();return 1})()`); await sleep(150);
+      await ev(`(function(){homeF_reset=1;var c=document.querySelector('.cat[data-c="All"]');if(c)c.click();return 1})()`).catch(() => 0);
+      await click(`.card[data-id="${id}"]`); await waitFor(`!!document.querySelector(".intro")`); await click('[data-act="startdraw"]');
+      for (let k = 0; k < +n; k++) { await waitFor(`!!document.querySelector("#stSvg path.cur")`); steps++; await click('[data-act="next"]'); await sleep(120); }
+      await waitFor(`!!document.querySelector(".finish")`);
+    }
+    if (steps !== 200) throw new Error("steps " + steps); return ids.length + " lessons, " + steps + " steps rendered";
+  });
   const pass = results.filter((r) => r.ok).length;
   fs.writeFileSync(path.join(OUT, "results.json"), JSON.stringify({ when: new Date().toISOString(), target: ANDROID ? "android-webview" : "headless-browser", pass, total: results.length, errors, results }, null, 2));
   console.log(`\n${pass}/${results.length} checks passed${errors.length ? " · JS errors: " + errors.length : ""}`);
