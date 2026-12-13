@@ -19,7 +19,8 @@ $token = ($cred | Where-Object { $_ -like "password=*" }) -replace '^password=',
 if (-not $token) { throw "No stored GitHub credential. Sign in once with 'git push' or set GITHUB_TOKEN." }
 $h = @{ Authorization = "Bearer $token"; Accept = "application/vnd.github+json"; "X-GitHub-Api-Version" = "2022-11-28" }
 $notes = Get-Content "$dir\RELEASE_NOTES.md" -Raw
-$body = @{ tag_name = $tag; name = "Dhanvanth Drawing $tag"; body = $notes; draft = $false; prerelease = $false } | ConvertTo-Json
+$title = "Dhanvanth Drawing $tag"; if ((Get-Content "$dir\BUILD_INFORMATION.md" -Raw) -match "DEBUG") { $title += " (debug-signed APK)" }
+$body = @{ tag_name = $tag; name = $title; body = $notes; draft = $false; prerelease = $false } | ConvertTo-Json
 $rel = Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$Repo/releases" -Headers $h -Body $body -ContentType "application/json"
 foreach ($f in @($apk, $sum)) {
   $ct = if ($f -like "*.apk") { "application/vnd.android.package-archive" } else { "text/plain" }
