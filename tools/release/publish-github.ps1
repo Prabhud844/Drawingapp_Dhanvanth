@@ -4,6 +4,7 @@
    Usage: .\tools\release\publish-github.ps1 [-Version 1.2.1] [-Repo Prabhud844/Drawingapp_Dhanvanth] #>
 param([string]$Version, [string]$Repo = "Prabhud844/Drawingapp_Dhanvanth")
 . "$PSScriptRoot\common.ps1"
+$ErrorActionPreference = "Continue"  # git writes progress to stderr; failures are checked via $LASTEXITCODE
 Set-Location $Root
 if (-not $Version) { $Version = (Get-GradleVersion).Name }; Assert-SemVer $Version
 $dir = Get-ReleaseDir $Version; $tag = "v$Version"; $apk = "$dir\APK\$AppName-v$Version.apk"; $sum = "$dir\CHECKSUM\SHA256SUM.txt"
