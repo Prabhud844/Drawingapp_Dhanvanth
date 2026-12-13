@@ -1,0 +1,124 @@
+{
+  "when": "2026-12-13T17:03:35.926Z",
+  "target": "android-webview",
+  "pass": 23,
+  "total": 23,
+  "errors": [],
+  "results": [
+    {
+      "name": "01 Home shows 40 lessons, hero, categories, tabs",
+      "ok": true,
+      "detail": "[40,true,9,4]"
+    },
+    {
+      "name": "02 Category filter (Animals = 9) and level filter",
+      "ok": true,
+      "detail": "Animals 9, Medium 4"
+    },
+    {
+      "name": "03 Screen A intro: preview, mode choice, voice line",
+      "ok": true,
+      "detail": "said: Let's draw Happy Cat together!"
+    },
+    {
+      "name": "04 Screen B demo: plays, pause/resume, progress, captions",
+      "ok": true,
+      "detail": "Step 1 of 6 · ▶Play→⏸Pause"
+    },
+    {
+      "name": "05 Demo → lesson (watch mode, step 1, animated guide)",
+      "ok": true,
+      "detail": "Step 1 of 6"
+    },
+    {
+      "name": "06 My turn: tools (6 colours, 3 sizes, eraser, undo, redo, clear)",
+      "ok": true,
+      "detail": "[6,3,true,true]"
+    },
+    {
+      "name": "07 Drawing + undo/redo + colour + size",
+      "ok": true,
+      "detail": "ink pixels sampled: 6904"
+    },
+    {
+      "name": "08 Check drawing → encouraging PASS feedback + star",
+      "ok": true,
+      "detail": "🎉 YES!That looks just like the picture!You got a star!"
+    },
+    {
+      "name": "09 Eraser removes ink; failed check is kind (step 2)",
+      "ok": true,
+      "detail": "💡 Ready?Put your finger on the green dot. Now draw!"
+    },
+    {
+      "name": "10 Navigate steps to finish → celebration screen, stars, art saved",
+      "ok": true,
+      "detail": "Well done! · stars 0"
+    },
+    {
+      "name": "11 Screen C photo intro (honest wording) → Screen D camera staging",
+      "ok": true,
+      "detail": "camera staging shown"
+    },
+    {
+      "name": "12 Gallery pick → Screen E preview (quality chips), nothing saved yet",
+      "ok": true,
+      "detail": "✓ Light, ✓ Focus, ✓ Lines found"
+    },
+    {
+      "name": "13 Retake then use → saved exactly once → compare with 3 Yes/Almost questions",
+      "ok": true,
+      "detail": "photos saved: 1"
+    },
+    {
+      "name": "14 My Art: drawing + photo, filter, viewer, delete",
+      "ok": true,
+      "detail": "all 2, photos 1, after delete 0"
+    },
+    {
+      "name": "15 Progress dashboard: ring, 8 worlds, achievements",
+      "ok": true,
+      "detail": "[\"1\",8,1,11]"
+    },
+    {
+      "name": "16 Parent gate: wrong code rejected, number-word code accepted",
+      "ok": true,
+      "detail": "code seven · five · four → rejected wrong, accepted right"
+    },
+    {
+      "name": "17 Settings: subtitles, voice, age, big buttons persist",
+      "ok": true,
+      "detail": "big+subtitles saved"
+    },
+    {
+      "name": "18 Restore from backup JSON merges progress and custom lesson",
+      "ok": true,
+      "detail": "dog stars 2; unsafe emoji lesson rejected; mine-2"
+    },
+    {
+      "name": "19 Phone check + lesson word audit run",
+      "ok": true,
+      "detail": "✅ All 201 sentences are short and simple."
+    },
+    {
+      "name": "20 Lesson Maker opens; Back returns",
+      "ok": true,
+      "detail": "back to grown-ups"
+    },
+    {
+      "name": "21 Paper mode lesson + Almost jumps back to step",
+      "ok": true,
+      "detail": "Step 1 of 5 · on paper 📝"
+    },
+    {
+      "name": "22 Back navigation stack (lesson → intro → home)",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "23 Voice teacher spoke one instruction at a time",
+      "ok": true,
+      "detail": "28 lines spoken"
+    }
+  ]
+}

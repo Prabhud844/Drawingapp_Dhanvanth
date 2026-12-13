@@ -13,8 +13,8 @@ android {
         applicationId = "com.doodlecoach.app"   // change before publishing
         minSdk = 26                            // Android 8.0+
         targetSdk = 36                         // verify current Play Console requirement before submission
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     // Release signing: create keystore.properties next to settings.gradle.kts (never commit it)

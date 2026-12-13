@@ -77,7 +77,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 To build a release APK or Google Play App Bundle, first create a private signing key and configure `keystore.properties` as described in `END_TO_END_GUIDE.md`. Never send your keystore or passwords to anyone.
 
-**Build status:** JavaScript syntax and lesson-data checks pass using `node tools/validate.js`. This workspace does not contain the Android SDK, so the Kotlin/Gradle Android build has not been compiled here. Build it in Android Studio before treating it as an install-ready APK.
+**Build status (1.2.0, 2026-12-13):** debug APK built, lint 0 errors, 23/23 automated emulator checks pass. See BUILD_STATUS.txt and PROJECT_AUDIT/.
 
 ## Project documents\n\n- `END_TO_END_GUIDE.md` — product flow, architecture, local AI, storage, Android build and privacy details.\n- `LESSON_CATALOG.md` — all 40 lessons, all step sentences, shape codes and photo-check questions.\n- `RELEASE_TEST_CHECKLIST.md` — device and release test plan.\n\n## Validate the lesson data
 

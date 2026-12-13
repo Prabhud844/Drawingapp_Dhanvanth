@@ -1,37 +1,20 @@
-DoodleCoach Android source project - version 1.1.0
+DoodleCoach Android - version 1.2.0 (versionCode 3)
+Updated: 2026-12-13 (Step 04)
+Package: com.doodlecoach.app | compileSdk 36 | minSdk 26 | targetSdk 36
+AGP 8.11.1 | Kotlin plugin 2.1.21 | Gradle 8.14.3 | JDK 21
 
-Updated: 2026-12-13
-Package: com.doodlecoach.app
-versionCode: 2 | versionName: 1.1.0
-compileSdk: 36 | minSdk: 26 | targetSdk: 36
+Content: 40 lessons / 200 steps / 120 photo questions / 377 shape codes (node tools/validate.js PASS)
+Build: gradlew clean assembleDebug lintDebug -> BUILD SUCCESSFUL; lint 0 errors, 5 warnings (accepted)
+Release: assembleRelease (R8) -> BUILD SUCCESSFUL, unsigned; signing needs keystore.properties
+APK: app/build/outputs/apk/debug/app-debug.apk  2,785,824 bytes
+SHA-256: 78DF94ABE1AC3B6653907DA2DEFA0821471FDFF32D883D0EB09F610E700C4AC7
+Copy: FINAL_DELIVERY/APK/DoodleCoach-1.2.0-debug.apk (+ SHA256SUM.txt)
+Permissions: none (no INTERNET, no CAMERA, no RECORD_AUDIO)
 
-Built-in lessons: 40
-Drawing steps: 200
-Photo-check questions: 120
-JavaScript syntax checks: PASS (node --check, all files)
-Lesson/data validation: PASS (node tools/validate.js)
-  - Lessons: 40 | Steps: 200 | Photo questions: 120 | Shape codes: 377
-  - minSdk 26 / targetSdk 36 / no INTERNET permission: PASS
-  - Synthetic prototype validation: 100% (not real-child field accuracy)
+Tests (emulator-5554, Android 16 / API 36):
+  node tools/smoke.js --cdp ...  -> 23/23 PASS, 0 JS errors, 0 FATAL in logcat
+  node tools/smoke.js (headless Edge) -> 23/23 PASS
+  Native gallery + camera round trips by hand -> PASS
+Not verified: spoken TTS audio (no offline English voice on emulator), physical devices.
 
-Android SDK in build workspace: INSTALLED (E:\Android\Sdk)
-JDK: 21 (JAVA_HOME set)
-Gradle: 8.14.3 | Kotlin: 2.0.21 | build-tools: 36.0.0
-
-Gradle/Kotlin Android build: PASS (:app:clean assembleDebug BUILD SUCCESSFUL)
-Android lint: PASS (0 errors, 5 warnings - 3 dependency advisories + 1 Gradle advisory + 1 informational)
-  - Remaining warnings are intentional version pins or informational; see IMPLEMENTATION_CHANGELOG.md.
-APK generated: YES
-  - Path: app\build\outputs\apk\debug\app-debug.apk
-  - Size: 2,749,468 bytes
-  - SHA-256: D570CADAB56FA6F13F16A3DA278B8B08FEACF9FE9F5DE14AA6E576F9E2003FD1
-
-Install on emulator (emulator-5554): PASS (adb install -r)
-Launch (com.doodlecoach.app/.MainActivity): PASS (Status: ok, cold start)
-Runtime crash on launch: NONE (no FATAL/AndroidRuntime in logcat)
-UI render check: PASS (non-blank screenshot, paper background + ink text + accent buttons)
-
-See BUILD_AND_TEST_REPORT.html for the full PASS/FAIL report.
-See IMPLEMENTATION_CHANGELOG.md for all source changes.
-See README.md and END_TO_END_GUIDE.md for usage.
-Rebuild any time with FIX_AND_BUILD.ps1.
+Reports: PROJECT_AUDIT/DoodleCoach_Master_Audit_Report.html (steps 00-04)

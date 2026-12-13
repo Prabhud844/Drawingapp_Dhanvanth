@@ -32,13 +32,13 @@ a{color:var(--nt)}
 <h2>Current state</h2>
 <div class="tbl"><table>
 <tr><th>Item</th><th>Value</th><th>As of</th></tr>
-<tr><td>Current source starts up</td><td><span class="b PASS">YES</span>: fixed in Step 01</td><td>Step 01</td></tr>
+<tr><td>Current source starts up</td><td><span class="b PASS">YES</span>: 23/23 regression</td><td>Step 04</td></tr>
 <tr><td>Last known-good source</td><td><code>_checkpoint_before_simplydraw_20261213-110012</code></td><td>Step 00</td></tr>
-<tr><td>Latest APK</td><td><code>app-debug.apk</code> 21:50 · <code>14D2AD14…93217FB6</code> · matches source; smoke-tested</td><td>Step 01</td></tr>
+<tr><td>Latest APK</td><td><code>app-debug.apk</code> 1.2.0 · <code>78DF94AB…700C4AC7</code> · matches source; full regression</td><td>Step 04</td></tr>
 <tr><td>Content</td><td>40 lessons / 200 steps / 120 questions / 377 codes: PASS</td><td>Step 00</td></tr>
-<tr><td>Open defects</td><td>2 × P0 · 5 × P1 · 6 × P2 · 6 × P3</td><td>Step 00</td></tr>
-<tr><td>Git</td><td>Not a repository</td><td>Step 00</td></tr>
-<tr><td>Implementation gate</td><td><b>Closed</b>: awaiting approval</td><td>Step 00</td></tr>
+<tr><td>Open defects</td><td>0 × P0 · open: P1-04 physical device, release signing · P2-06 doc note · P3-03/04/06</td><td>Step 04</td></tr>
+<tr><td>Git</td><td>Local <code>main</code>, no remote</td><td>Step 02</td></tr>
+<tr><td>Implementation gate</td><td>Stages 1–4 delivered; device-only checks open</td><td>Step 04</td></tr>
 </table></div>
 
 <h2>Report index</h2>
@@ -49,6 +49,9 @@ a{color:var(--nt)}
 <tr><td>H3</td><td>2026-12-13 15:10</td><td><a href="DoodleCoach_Current_Status_Audit.html">DoodleCoach_Current_Status_Audit.html</a></td><td>Earlier read-only audit</td><td>Not releasable</td></tr>
 <tr><td>00</td><td>2026-12-13 21:40</td><td><a href="DoodleCoach_Complete_Project_Knowledge_Report.html">DoodleCoach_Complete_Project_Knowledge_Report.html</a></td><td>Read-only assessment and handover</td><td><span class="b FAIL">Not runnable; awaiting approval</span></td></tr>
 <tr><td>01</td><td>2026-12-13 21:55</td><td><a href="Step01_Boot_Fix_Build_Test_Report.html">Step01_Boot_Fix_Build_Test_Report.html</a></td><td>Boot fix, build, emulator smoke test</td><td><span class="b PASS">PASS</span></td></tr>
+<tr><td>02</td><td>2026-12-13</td><td><a href="Step_02_Git_and_Checkpoint_Report.html">Step_02_Git_and_Checkpoint_Report.html</a></td><td>Local Git + checkpoint</td><td><span class="b PASS">PASS</span></td></tr>
+<tr><td>03</td><td>2026-12-13</td><td><a href="Step_03_Features_and_Redesign_Report.html">Step_03_Features_and_Redesign_Report.html</a></td><td>A–E flow, features, redesign, defect fixes</td><td><span class="b PASS">PASS</span></td></tr>
+<tr><td>04</td><td>2026-12-13</td><td><a href="Step_04_Build_and_Test_Report.html">Step_04_Build_and_Test_Report.html</a></td><td>Build, lint, install, full regression</td><td><span class="b PASS">PASS</span></td></tr>
 </table></div>
 
 <h2>Step log</h2>
@@ -88,6 +91,10 @@ git status                                     → not a git repository</pre>
 <p><b>Outstanding:</b> guided A–E screens not built; other Step 00 items; photo, My Art and Grown-ups not smoke-tested; no physical-device test.</p>
 <p><b>Step verdict:</b> <span class="b PASS">PASS</span>: working debug APK delivered.</p>
 </div>
+
+<div class="card" id="step-02"><h3>Step 02: Git and checkpoint</h3><p>Local repo <code>main</code>, no remote. Checkpoint <code>_checkpoint_step01_working_20261213/</code> with the Step 01 APK. <b>Verdict:</b> <span class="b PASS">PASS</span></p></div>
+<div class="card" id="step-03"><h3>Step 03: Guided lessons, features and redesign</h3><p>Real A–E screens, drawing tools (colours, sizes, eraser, undo/redo), confirm-before-save photos, Progress tab, number-word parent gate, subtitles, original "Pip" design system. Fixed P0-02, P2-01..04, P3-01, P3-02, P3-05, plus 2 bugs found in testing. Content unchanged (40/200/120/377). <b>Verdict:</b> <span class="b PASS">PASS</span></p></div>
+<div class="card" id="step-04"><h3>Step 04: Build and full regression</h3><p>Clean build and lint (0 errors). APK 1.2.0 <code>78DF94AB…700C4AC7</code>. Emulator WebView suite 23/23, headless Edge 23/23, native gallery and camera round trips PASS, 0 FATAL. Not verified: spoken audio (no offline English voice on the emulator), physical devices, signed release. <b>Verdict:</b> <span class="b PASS">PASS</span> (device-only items remain open)</p></div>
 
 </div>
 </body>

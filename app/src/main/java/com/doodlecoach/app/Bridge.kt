@@ -152,6 +152,12 @@ class Bridge(private val act: MainActivity) : TextToSpeech.OnInitListener {
     @JavascriptInterface
     fun vibrate(ms: Int) = act.haptic()
 
+    /** Delete the camera hand-off file once the web app has read it (and on "Erase everything"). */
+    @JavascriptInterface
+    fun clearTemp() {
+        try { File(act.cacheDir, "camera").listFiles()?.forEach { it.delete() } } catch (_: Exception) { }
+    }
+
     /* ---------------- chunked file save (backups, worksheets) ---------------- */
     @JavascriptInterface
     fun beginSave(name: String, mime: String): String {
