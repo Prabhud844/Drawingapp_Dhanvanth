@@ -9,3 +9,4 @@
 - Built: 2026-12-13 23:42 +05:30
 - Git commit: 8a78f8f
 - Build tools: 36.0.0
+- Source commit: 4499c74 (APK built from this tree; version fields identical)
