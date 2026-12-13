@@ -15,7 +15,9 @@ if (git rev-list HEAD..origin/main) { throw "origin/main has commits you do not 
 if (git tag -l $tag) { throw "Tag $tag already exists." }
 git push origin HEAD:main; if ($LASTEXITCODE) { throw "push failed" }
 git tag -a $tag -m "Dhanvanth Drawing $tag"; git push origin $tag; if ($LASTEXITCODE) { throw "tag push failed" }
-$cred = "protocol=https`nhost=github.com`n`n" | git credential fill
+$credIn = Join-Path $env:TEMP "dd-cred-$PID.txt"; [IO.File]::WriteAllText($credIn, "protocol=https`nhost=github.com`n`n")  # LF only (PS 5.1 pipes CRLF)
+$cred = cmd /c "git credential fill < `"$credIn`""; Remove-Item $credIn
+if ($env:GITHUB_TOKEN) { $cred = @("password=$env:GITHUB_TOKEN") }
 $token = ($cred | Where-Object { $_ -like "password=*" }) -replace '^password=', ''
 if (-not $token) { throw "No stored GitHub credential. Sign in once with 'git push' or set GITHUB_TOKEN." }
 $h = @{ Authorization = "Bearer $token"; Accept = "application/vnd.github+json"; "X-GitHub-Api-Version" = "2022-11-28" }
