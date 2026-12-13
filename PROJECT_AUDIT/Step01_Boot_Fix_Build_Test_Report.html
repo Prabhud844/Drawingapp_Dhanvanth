@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step 01 Boot Fix</title>
+<style>:root{--ink:#1b2a4a;--bg:#f7f8fb;--line:#dfe4ee}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e7ebf5;--bg:#121726;--line:#2c3550}}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,sans-serif}.w{max-width:900px;margin:0 auto;padding:24px 16px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}code{font:13px Consolas,monospace;overflow-wrap:anywhere}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.g img{width:100%;border:1px solid var(--line)}</style></head><body><div class="w">
+<h1>Step 01: Fix the blank home screen, build and smoke test</h1>
+<p>2026-12-13 · Verdict: <b>PASS</b> (debug APK built, installed and smoke-tested on the emulator)</p>
+<h2>Fix (app.js only)</h2>
+<p>Backup taken first: <code>_checkpoint_before_bootfix_20261213-214855/app.js</code>. Compared against the working 11:00 checkpoint. The 13:24 additions (the <code>cap</code> setting, stars passed to the photo screen, the camera-route branch, demo clean-up in <code>stopLessonActivity</code>) are kept.</p>
+<table><tr><th>#</th><th>Change</th><th>Why</th></tr>
+<tr><td>1</td><td>Declared <code>var D = null;</code> next to <code>var L</code></td><td>Undeclared <code>D</code> crashed every <code>nav()</code>, including the first screen</td></tr>
+<tr><td>2</td><td><code>ACT.open</code> goes to <code>lesson</code> at the resume step (11:00 behaviour) instead of the missing <code>intro</code> screen</td><td><code>intro</code> screen not implemented</td></tr>
+<tr><td>3</td><td><code>finishLesson</code> goes to <code>finish</code> instead of the missing <code>photoIntro</code> screen</td><td><code>photoIntro</code> not implemented</td></tr>
+<tr><td>4</td><td>Added <code>renderPreview()</code>, which marks the photo confirmed and calls <code>renderCompare()</code></td><td>The function was called but never defined</td></tr></table>
+<h2>Results (actual)</h2>
+<table>
+<tr><td><code>node --check</code> on 6 JavaScript files</td><td>PASS</td></tr>
+<tr><td><code>node tools/validate.js</code></td><td>PASS: 40 lessons / 200 steps / 120 questions / 377 codes</td></tr>
+<tr><td>Headless Edge startup</td><td>PASS: 40 lesson cards rendered (was blank)</td></tr>
+<tr><td><code>gradlew assembleDebug</code></td><td>BUILD SUCCESSFUL in 56 s</td></tr>
+<tr><td>APK</td><td><code>app/build/outputs/apk/debug/app-debug.apk</code> · 2,813,502 B · SHA-256 <code>14D2AD140611E8F1C7AE1C10130ACD5992B6A6FE0AF784D88305B22793217FB6</code></td></tr>
+<tr><td>APK vs source parity</td><td>PASS: embedded app.js = source app.js = <code>9BFC52D6…324B0055</code></td></tr>
+<tr><td>Install on emulator-5554 (DoodleCoach_Pixel_API36)</td><td>PASS: <code>adb install -r</code> Success</td></tr>
+<tr><td>Launch</td><td>PASS: <code>am start -W</code> Status ok</td></tr>
+<tr><td>Home and lesson list</td><td>PASS: title, search, categories, lesson cards</td></tr>
+<tr><td>Open lesson (Happy Cat)</td><td>PASS: step 1 sentence shown and animated guide drawn</td></tr>
+<tr><td>My turn, finger drawing, Check</td><td>PASS: circle drawn; “YES! That looks just like the picture!” and a star</td></tr>
+<tr><td>Advance to next step</td><td>PASS: step 2 “Add two pointy ears on TOP.” with the progress dot green</td></tr>
+<tr><td>App crash in logcat</td><td>None (no FATAL; no uncaught JavaScript errors in the filtered log)</td></tr>
+</table>
+<h2>Notes</h2>
+<ul><li>The emulator's own System UI showed “isn't responding” after the cold boot. It was closed, and SystemUI restarted. It was not related to DoodleCoach.</li>
+<li>The banner “No English voice” is expected on this emulator image (no offline English TTS voice installed). Subtitles worked.</li>
+<li>Not tested in this step: finishing a whole lesson, the photo flow, My Art, Grown-ups, backup, and physical-device camera and voice.</li>
+<li>Still outstanding (unchanged): the guided A–E screens are not built, and P1/P2 items from Step 00. BUILD_STATUS.txt was not updated.</li></ul>
+<h2>Screenshots (<code>evidence/step-01/</code>)</h2>
+<div class="g"><img src="evidence/step-01/01-home.png" alt="home"><img src="evidence/step-01/02-lesson-watch.png" alt="lesson"><img src="evidence/step-01/05-checked.png" alt="checked"><img src="evidence/step-01/06-next-step.png" alt="next step"></div>
+</div></body></html>

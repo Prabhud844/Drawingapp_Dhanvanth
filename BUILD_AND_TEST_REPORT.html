@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoodleCoach — Build &amp; Test Report</title>
+<style>
+  :root{
+    --pass:#1a7f37; --pass-bg:#e6f4ea;
+    --fail:#b42318; --fail-bg:#fde8e8;
+    --warn:#9a6700; --warn-bg:#fff4d6;
+    --blocked:#6639ba; --blocked-bg:#f3e8ff;
+    --ink:#1f2328; --muted:#57606a; --line:#d0d7de; --bg:#f6f8fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:linear-gradient(135deg,#1f3a5f,#2f6db3);color:#fff;padding:28px 24px}
+  header h1{margin:0 0 6px;font-size:24px}
+  header .sub{opacity:.9;font-size:14px}
+  main{max-width:1040px;margin:0 auto;padding:24px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 18px}
+  h2{margin:0 0 12px;font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  h3{margin:16px 0 8px;font-size:15px}
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--bg)}
+  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:12.5px;word-break:break-all}
+  .badge{display:inline-block;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+  .pass{color:var(--pass);background:var(--pass-bg)}
+  .fail{color:var(--fail);background:var(--fail-bg)}
+  .warn{color:var(--warn);background:var(--warn-bg)}
+  .blocked{color:var(--blocked);background:var(--blocked-bg)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .kpi{display:flex;gap:14px;flex-wrap:wrap}
+  .kpi .box{flex:1;min-width:130px;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}
+  .kpi .num{font-size:24px;font-weight:800}
+  .muted{color:var(--muted)}
+  ul{margin:6px 0 6px 20px;padding:0}
+  li{margin:3px 0}
+  .ok{color:var(--pass);font-weight:700}
+  footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DoodleCoach — Build &amp; Test Report</h1>
+  <div class="sub">Offline kids drawing &amp; lesson app &nbsp;·&nbsp; package <code style="background:rgba(255,255,255,.18);color:#fff">com.doodlecoach.app</code> &nbsp;·&nbsp; v1.1.0 (versionCode 2)</div>
+  <div class="sub">Report generated 2026-12-13 &nbsp;·&nbsp; Environment: Windows 10, JDK 21, Android SDK 36, Gradle 8.14.3, Emulator Pixel API 36</div>
+</header>
+<main>
+
+  <section>
+    <h2>1. Executive Summary</h2>
+    <div class="kpi">
+      <div class="box"><div class="num ok">PASS</div><div class="muted">Build</div></div>
+      <div class="box"><div class="num ok">PASS</div><div class="muted">Install</div></div>
+      <div class="box"><div class="num ok">PASS</div><div class="muted">Launch</div></div>
+      <div class="box"><div class="num ok">PASS</div><div class="muted">Render</div></div>
+      <div class="box"><div class="num">0</div><div class="muted">Lint errors</div></div>
+      <div class="box"><div class="num ok">5</div><div class="muted">Lint warnings</div></div>
+    </div>
+    <p style="margin-top:14px">The project previously could not be built in this environment. The build blocker has been found and fixed. The app now
+    <strong>compiles, produces a debug APK, installs, launches, and renders its UI</strong> on the emulator. Static JavaScript validation and Android lint
+    both pass with zero errors. A post-audit hardening pass then reduced lint warnings from 8 to 5 (all accepted/informational) and resolved every
+    outstanding audit follow-up. Remaining work is interactive feature testing, the UI/UX redesign, and the documentation/delivery package.</p>
+  </section>
+
+  <section>
+    <h2>2. Test Matrix (PASS / FAIL)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Check</th><th>Result</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>JavaScript syntax (<code>node --check</code>, all JS files)</td><td><span class="badge pass">PASS</span></td><td>No syntax errors reported.</td></tr>
+        <tr><td>2</td><td>Content/data validation (<code>node tools/validate.js</code>)</td><td><span class="badge pass">PASS</span></td><td>40 lessons · 200 steps · 120 photo questions · 377 shape codes; no INTERNET permission.</td></tr>
+        <tr><td>3</td><td>Gradle debug build (<code>assembleDebug</code>)</td><td><span class="badge pass">PASS</span></td><td>BUILD SUCCESSFUL, no warnings/errors.</td></tr>
+        <tr><td>4</td><td>Android lint (<code>lintDebug</code>)</td><td><span class="badge pass">PASS</span></td><td>0 errors, 5 warnings (see §5).</td></tr>
+        <tr><td>5</td><td>APK produced</td><td><span class="badge pass">PASS</span></td><td>app-debug.apk, 2,749,468 bytes, SHA-256 recorded (§4).</td></tr>
+        <tr><td>6</td><td>APK metadata (badging)</td><td><span class="badge pass">PASS</span></td><td>package com.doodlecoach.app, versionCode 2, versionName 1.1.0, minSdk 26, targetSdk 36.</td></tr>
+        <tr><td>7</td><td>Install on emulator (<code>adb install -r</code>)</td><td><span class="badge pass">PASS</span></td><td>Success.</td></tr>
+        <tr><td>8</td><td>Launch (<code>am start -W</code>)</td><td><span class="badge pass">PASS</span></td><td>Status: ok, LaunchState: COLD, TotalTime ~13.5s (first run incl. WebView init).</td></tr>
+        <tr><td>9</td><td>No fatal crash on startup (logcat)</td><td><span class="badge pass">PASS</span></td><td>No FATAL/AndroidRuntime entries; WebView loaded.</td></tr>
+        <tr><td>10</td><td>UI renders (not blank)</td><td><span class="badge pass">PASS</span></td><td>Pixel analysis of after-screenshot (1080×1920): paper <code>RGB(255,253,247)</code>, white, ink <code>RGB(27,42,74)</code>, accent blue <code>RGB(95,178,222)</code> and red <code>RGB(244,67,54)</code> all present — real content, not a blank canvas.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Coverage note: items 1–10 are static/build/install/launch/smoke checks. In-depth interactive feature testing (drawing, lessons,
+    voice, photo flow, persistence, backup/restore, parent area) and the UI/UX redesign are <strong>not yet performed</strong> and are tracked in §7.</p>
+  </section>
+
+  <section>
+    <h2>3. Build Blocker — Fixes Applied</h2>
+    <p>The project could not be assembled before these changes. Each fix is source-level and builds cleanly.</p>
+    <table>
+      <thead><tr><th>#</th><th>Problem</th><th>Fix</th><th>Files</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Missing SDK location for Gradle</td><td>Created <code>local.properties</code> with <code>sdk.dir=E\:\\Android\\Sdk</code>.</td><td><code>local.properties</code></td><td><span class="badge pass">DONE</span></td></tr>
+        <tr><td>2</td><td>Unresolved <code>AppLog</code> references</td><td>Replaced all with <code>android.util.Log</code> (<code>Log.w/e/d</code>) and added imports.</td><td><code>MainActivity.kt</code>, <code>Bridge.kt</code></td><td><span class="badge pass">DONE</span></td></tr>
+        <tr><td>3</td><td>Kotlin deprecations (Locale, Bundle.get)</td><td><code>Locale("en","IN")</code> → <code>Locale.forLanguageTag("en-IN")</code>; Bundle.get already uses typed <code>getParcelable(..., Bitmap::class.java)</code> with API-33 guard + <code>@Suppress</code> legacy path.</td><td><code>Bridge.kt:51</code>, <code>MainActivity.kt:78-83</code></td><td><span class="badge pass">DONE</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Also verified earlier: camera file/URI are cleared after the file picker (<code>MainActivity.kt:65-66</code>) and the save path checks
+    actual vs expected byte size (<code>Bridge.kt:197-199</code>).</p>
+
+    <h3>3b. Post-audit hardening fixes (all DONE, re-verified by clean build)</h3>
+    <table>
+      <thead><tr><th>#</th><th>Finding</th><th>Fix</th><th>Files</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>4</td><td>Unused <code>R.color.ink</code> color resource</td><td>Removed unused <code>ink</code> entry; only <code>paper</code> (#FFFDF7) and <code>sun</code> (#FFC93C) remain.</td><td><code>res/values/colors.xml</code></td><td><span class="badge pass">DONE</span></td></tr>
+        <tr><td>5</td><td><code>voice.js</code> stop handler emitted <code>"stop"</code> even on silent internal stops</td><td>Added <code>stop(silent)</code>; emits <code>"stop"</code> only when not silent; internal <code>say()</code> calls <code>stop(true)</code>.</td><td><code>voice.js:51,89</code></td><td><span class="badge pass">DONE</span></td></tr>
+        <tr><td>6</td><td><code>allowBackup</code> deprecated (API 31+); no extraction rules</td><td>Created <code>data_extraction_rules.xml</code> (cloud-backup + device-transfer exclusions) and wired <code>dataExtractionRules</code> in the manifest.</td><td><code>res/xml/data_extraction_rules.xml</code>, <code>AndroidManifest.xml:22</code></td><td><span class="badge pass">DONE</span></td></tr>
+        <tr><td>7</td><td>Pre-Android-12 backup paths unspecified</td><td>Created <code>backup_rules.xml</code> (<code>&lt;full-backup-content&gt;</code> exclusions) and wired <code>fullBackupContent</code> for API 26–30 privacy parity.</td><td><code>res/xml/backup_rules.xml</code>, <code>AndroidManifest.xml:23</code></td><td><span class="badge pass">DONE</span></td></tr>
+        <tr><td>8</td><td>Obsolete <code>-v26</code> mipmap qualifier (minSdk 26)</td><td>Renamed <code>mipmap-anydpi-v26</code> → <code>mipmap-anydpi</code>; clean rebuild clears stale merged resources.</td><td><code>res/mipmap-anydpi/</code></td><td><span class="badge pass">DONE</span></td></tr>
+        <tr><td>9</td><td>Dead helper in validator</td><td>Removed unused <code>function path(points)</code> from <code>tools/validate.js</code>.</td><td><code>tools/validate.js</code></td><td><span class="badge pass">DONE</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Reviewed and intentionally left as-is: <code>shapes.js</code> shape <code>T</code> (valid polyline, unused by <code>lessons.js</code>) — documented
+    only, no code change. See <code>IMPLEMENTATION_CHANGELOG.md</code> entries 8–13.</p>
+  </section>
+
+  <section>
+    <h2>4. APK Details</h2>
+    <table>
+      <tbody>
+        <tr><th>Path</th><td><code>app\build\outputs\apk\debug\app-debug.apk</code></td></tr>
+        <tr><th>Size</th><td>2,749,468 bytes (~2.62 MiB)</td></tr>
+        <tr><th>SHA-256</th><td><code>D570CADAB56FA6F13F16A3DA278B8B08FEACF9FE9F5DE14AA6E576F9E2003FD1</code></td></tr>
+        <tr><th>Package</th><td>com.doodlecoach.app</td></tr>
+        <tr><th>Version</th><td>1.1.0 (versionCode 2)</td></tr>
+        <tr><th>SDK</th><td>minSdk 26 · targetSdk 36 · compileSdk 36</td></tr>
+        <tr><th>Build type</th><td>debug (unsigned / debug-signed)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>5. Android Lint — 0 Errors, 5 Warnings</h2>
+    <p>Down from 8 after the post-audit pass. All five remaining are non-blocking advisory warnings (four are intentional dependency/build pins
+    plus one informational API hint). None affect build, install, launch, or functionality.</p>
+    <table>
+      <thead><tr><th>#</th><th>Location</th><th>Issue</th><th>Disposition</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>gradle-wrapper.properties</td><td>Newer Gradle 8.14.9 available (using 8.14.3) [AndroidGradlePluginVersion]</td><td><span class="badge warn">ACCEPTED</span> — pinned intentionally; upgrade is a separate, verified step.</td></tr>
+        <tr><td>2</td><td>build.gradle.kts:51</td><td>core-ktx 1.19.1 available (using 1.16.0) [GradleDependency]</td><td><span class="badge warn">ACCEPTED</span> — no blind upgrades (compat risk).</td></tr>
+        <tr><td>3</td><td>build.gradle.kts:52</td><td>activity-ktx 1.13.0 available (using 1.10.1)</td><td><span class="badge warn">ACCEPTED</span></td></tr>
+        <tr><td>4</td><td>build.gradle.kts:53</td><td>webkit 1.18.0 available (using 1.14.0)</td><td><span class="badge warn">ACCEPTED</span></td></tr>
+        <tr><td>5</td><td>Bridge.kt:136</td><td>Prefer StorageManager allocatable/allocate APIs over <code>usableSpace</code> [UsableSpace]</td><td><span class="badge warn">ACCEPTED</span> — informational; usableSpace is accurate enough for a rough free-space readout. Left as-is and documented.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Resolved since the previous report: <code>DataExtractionRules</code> (rules added), <code>ObsoleteSdkInt</code> (mipmap folder merged),
+    and <code>UnusedResources</code> (unused <code>ink</code> color removed).</p>
+  </section>
+
+  <section>
+    <h2>6. Environment</h2>
+    <div class="grid">
+      <div>
+        <h3>Host</h3>
+        <ul>
+          <li>OS: Windows 10 (amd64)</li>
+          <li>JDK: 21 (Eclipse Adoptium 21.0.13)</li>
+          <li>Node: v26.13.1 · npm 11.20.0</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Android</h3>
+        <ul>
+          <li>SDK: <code>E:\Android\Sdk</code></li>
+          <li>Gradle: 8.14.3 · Kotlin 2.0.21</li>
+          <li>Emulator: <code>emulator-5554</code> (Pixel API 36, x86_64)</li>
+          <li>Build-tools: 36.0.0</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Outstanding Work (not blocking build)</h2>
+    <ul>
+      <li><strong>Interactive feature testing</strong> — drawing workspace, lessons, voice, photo flow, persistence, backup/restore, parent area (virtual/emulator).</li>
+      <li><strong>UI/UX redesign</strong> — screen-by-screen modernization with before/after screenshots.</li>
+      <li><strong>Documentation set</strong> — README, guides, test results, changelog, final release report, and the complete DOCX/PDF project report.</li>
+      <li><strong>Final delivery package</strong> — <code>FINAL_DELIVERY/</code> with APK, checksums, reports, screenshots, docs.</li>
+      <li class="muted">Audit follow-ups (shapes.js <code>T</code> classification, voice.js <code>stop(silent)</code> review, unused validator helper) are <span class="ok">DONE</span>; the only remaining lint items are the 5 accepted/informational warnings in §5.</li>
+    </ul>
+  </section>
+
+</main>
+<footer>
+  Generated by the DoodleCoach build/test workflow. All results in this report were observed in the current environment; no test evidence is fabricated.
+  Static/build/install/launch results are machine-verified; interactive and visual results are pending and explicitly marked as such.
+</footer>
+</body>
+</html>

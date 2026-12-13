@@ -1,0 +1,37 @@
+DoodleCoach Android source project - version 1.1.0
+
+Updated: 2026-12-13
+Package: com.doodlecoach.app
+versionCode: 2 | versionName: 1.1.0
+compileSdk: 36 | minSdk: 26 | targetSdk: 36
+
+Built-in lessons: 40
+Drawing steps: 200
+Photo-check questions: 120
+JavaScript syntax checks: PASS (node --check, all files)
+Lesson/data validation: PASS (node tools/validate.js)
+  - Lessons: 40 | Steps: 200 | Photo questions: 120 | Shape codes: 377
+  - minSdk 26 / targetSdk 36 / no INTERNET permission: PASS
+  - Synthetic prototype validation: 100% (not real-child field accuracy)
+
+Android SDK in build workspace: INSTALLED (E:\Android\Sdk)
+JDK: 21 (JAVA_HOME set)
+Gradle: 8.14.3 | Kotlin: 2.0.21 | build-tools: 36.0.0
+
+Gradle/Kotlin Android build: PASS (:app:clean assembleDebug BUILD SUCCESSFUL)
+Android lint: PASS (0 errors, 5 warnings - 3 dependency advisories + 1 Gradle advisory + 1 informational)
+  - Remaining warnings are intentional version pins or informational; see IMPLEMENTATION_CHANGELOG.md.
+APK generated: YES
+  - Path: app\build\outputs\apk\debug\app-debug.apk
+  - Size: 2,749,468 bytes
+  - SHA-256: D570CADAB56FA6F13F16A3DA278B8B08FEACF9FE9F5DE14AA6E576F9E2003FD1
+
+Install on emulator (emulator-5554): PASS (adb install -r)
+Launch (com.doodlecoach.app/.MainActivity): PASS (Status: ok, cold start)
+Runtime crash on launch: NONE (no FATAL/AndroidRuntime in logcat)
+UI render check: PASS (non-blank screenshot, paper background + ink text + accent buttons)
+
+See BUILD_AND_TEST_REPORT.html for the full PASS/FAIL report.
+See IMPLEMENTATION_CHANGELOG.md for all source changes.
+See README.md and END_TO_END_GUIDE.md for usage.
+Rebuild any time with FIX_AND_BUILD.ps1.

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.DoodleCoach" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">@color/sun</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoodleCoach Master Audit</title>
+<style>
+:root{--ink:#1b2a4a;--muted:#5d6782;--line:#dfe4ee;--bg:#f7f8fb;--card:#fff;--fail:#a8233a;--fail-w:#ffe6ea;--pass:#17663f;--pass-w:#e3f5ec;--nt:#2153a3;--nt-w:#e6eeff;--ni-w:#eceef4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e7ebf5;--muted:#9aa4bd;--line:#2c3550;--bg:#121726;--card:#1a2033;--fail:#ff9aab;--fail-w:#3d1820;--pass:#7fe0ae;--pass-w:#163626;--nt:#9fc0ff;--nt-w:#18284a;--ni-w:#272d40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,Roboto,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:30px 0 8px;border-top:1px solid var(--line);padding-top:12px}h3{font-size:16px;margin:16px 0 4px}
+.sub{color:var(--muted)}
+code{font:12.5px Consolas,monospace;background:var(--ni-w);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+pre{font:12.5px/1.5 Consolas,monospace;background:var(--ni-w);border-radius:8px;padding:10px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);margin:8px 0 14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--ni-w)}
+.tbl{overflow-x:auto}
+.b{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.FAIL{background:var(--fail-w);color:var(--fail)}.PASS{background:var(--pass-w);color:var(--pass)}.INFO{background:var(--nt-w);color:var(--nt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+a{color:var(--nt)}
+@media print{body{background:#fff}.card,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>DoodleCoach: Master Audit Report</h1>
+<p class="sub">A cumulative log of every development step. Entries are only ever appended, never rewritten. Each step links to its own report in <code>PROJECT_AUDIT</code>. Earlier reports are kept unchanged.</p>
+
+<h2>Current state</h2>
+<div class="tbl"><table>
+<tr><th>Item</th><th>Value</th><th>As of</th></tr>
+<tr><td>Current source starts up</td><td><span class="b PASS">YES</span>: fixed in Step 01</td><td>Step 01</td></tr>
+<tr><td>Last known-good source</td><td><code>_checkpoint_before_simplydraw_20261213-110012</code></td><td>Step 00</td></tr>
+<tr><td>Latest APK</td><td><code>app-debug.apk</code> 21:50 · <code>14D2AD14…93217FB6</code> · matches source; smoke-tested</td><td>Step 01</td></tr>
+<tr><td>Content</td><td>40 lessons / 200 steps / 120 questions / 377 codes: PASS</td><td>Step 00</td></tr>
+<tr><td>Open defects</td><td>2 × P0 · 5 × P1 · 6 × P2 · 6 × P3</td><td>Step 00</td></tr>
+<tr><td>Git</td><td>Not a repository</td><td>Step 00</td></tr>
+<tr><td>Implementation gate</td><td><b>Closed</b>: awaiting approval</td><td>Step 00</td></tr>
+</table></div>
+
+<h2>Report index</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>Date</th><th>Report</th><th>Type</th><th>Verdict</th></tr>
+<tr><td>H1</td><td>2026-12-13 00:58</td><td><code>../ERROR_AUDIT_REPORT.md</code></td><td>Earlier error audit (superseded)</td><td>“Healthy”, true at that time</td></tr>
+<tr><td>H2</td><td>2026-12-13 09:20</td><td><code>../BUILD_AND_TEST_REPORT.html</code>, <code>../IMPLEMENTATION_CHANGELOG.md</code></td><td>Earlier hardening pass</td><td>Build and launch PASS (09:19 APK)</td></tr>
+<tr><td>H3</td><td>2026-12-13 15:10</td><td><a href="DoodleCoach_Current_Status_Audit.html">DoodleCoach_Current_Status_Audit.html</a></td><td>Earlier read-only audit</td><td>Not releasable</td></tr>
+<tr><td>00</td><td>2026-12-13 21:40</td><td><a href="DoodleCoach_Complete_Project_Knowledge_Report.html">DoodleCoach_Complete_Project_Knowledge_Report.html</a></td><td>Read-only assessment and handover</td><td><span class="b FAIL">Not runnable; awaiting approval</span></td></tr>
+<tr><td>01</td><td>2026-12-13 21:55</td><td><a href="Step01_Boot_Fix_Build_Test_Report.html">Step01_Boot_Fix_Build_Test_Report.html</a></td><td>Boot fix, build, emulator smoke test</td><td><span class="b PASS">PASS</span></td></tr>
+</table></div>
+
+<h2>Step log</h2>
+
+<div class="card" id="step-00">
+<h3>Step 00: Complete read-only project assessment</h3>
+<p class="sub">2026-12-13 · Report: <a href="DoodleCoach_Complete_Project_Knowledge_Report.html">Complete Project Knowledge Report</a> · Evidence: <code>evidence/step-00/</code></p>
+<p><b>Changes and files modified.</b> No source, build, lesson, checkpoint, baseline or APK files were modified. Files added: this report, the knowledge report, <code>evidence/step-00/smoke-current-source.png</code> and <code>evidence/step-00/smoke-checkpoint-1100.png</code>. Scratch files went to the session scratchpad, outside the project.</p>
+<p><b>Commands executed (all read-only):</b></p>
+<pre>node tools/validate.js                         → PASS 40/200/120/377, exit 0
+node --check app/src/main/assets/www/*.js      → all 6 OK
+diff -rq &lt;each checkpoint&gt;/app/src app/src     → only app.js differs from the 11:00 checkpoint
+sha256sum app-debug.apk app.js; unzip -p app-debug.apk assets/www/app.js | sha256sum
+                                               → APK app.js 9D4DEADF… = baseline; source 06DEB1A8…
+node &lt;scratch&gt;/undecl.js app.js (stubbed DOM)  → THROW ReferenceError: D is not defined
+node &lt;scratch&gt;/undecl.js &lt;11:00 ckpt&gt;/app.js   → loads, renders home
+msedge --headless=new --screenshot / --dump-dom file:///…/www/index.html
+                                               → current: blank view; 11:00 checkpoint: home renders
+adb devices -l                                 → no devices attached
+git status                                     → not a git repository</pre>
+<p><b>Validation results.</b> Content PASS. Syntax PASS. Runtime startup <span class="b FAIL">FAIL</span> (current) and <span class="b PASS">PASS</span> (11:00 checkpoint). APK matches source: <span class="b FAIL">NO</span>. Gradle not run (read-only step). No device available.</p>
+<p><b>Screenshots and logs.</b> <code>evidence/step-00/*.png</code> (also embedded in the knowledge report §14).</p>
+<p><b>Defects fixed.</b> None (assessment only).</p>
+<p><b>Defects found or confirmed.</b> P0-01 startup crash; P0-02 missing A–E screens; P1-01 stale APK; P1-02 no runtime tests; P1-03 release build never tested; P1-04 no physical-device test; P1-05 misleading status docs; P2-01 photo saved before confirmation and duplicated; P2-02 weak parent gate; P2-03 finish screen orphaned; P2-04 unused captions setting; P2-05 no Git; P2-06 backup documentation mismatch; P3-01 to P3-06 minor (see knowledge report §17).</p>
+<p><b>Outstanding issues.</b> All of the above. Nothing was verified on a device today.</p>
+<p><b>Next recommended steps.</b> Approval decisions in knowledge report §22, then Stage 0 (local Git and runtime smoke test), then Stage 1 (restore a working app, rebuild, install, journey walk-through).</p>
+<p><b>Step verdict:</b> <span class="b INFO">ASSESSMENT COMPLETE</span>. The project is <span class="b FAIL">NOT RUNNABLE</span> in its current state. Implementation is gated on approval.</p>
+</div>
+
+<div class="card" id="step-01">
+<h3>Step 01: Fix the blank home screen, build and smoke test</h3>
+<p class="sub">2026-12-13 · Report: <a href="Step01_Boot_Fix_Build_Test_Report.html">Step01_Boot_Fix_Build_Test_Report.html</a> · Evidence: <code>evidence/step-01/</code></p>
+<p><b>Files modified:</b> <code>app/src/main/assets/www/app.js</code> only (4 small edits: declare <code>D</code>; open goes to lesson; finish goes to the finish screen; add <code>renderPreview()</code>). Backup: <code>_checkpoint_before_bootfix_20261213-214855/</code>. All earlier checkpoints are untouched.</p>
+<p><b>Commands:</b> <code>node --check</code> ×6 · <code>node tools/validate.js</code> · headless Edge DOM check · <code>gradlew.bat assembleDebug</code> · <code>adb install -r</code> · <code>am start -W</code> · <code>input tap/motionevent</code> · <code>screencap</code> · <code>logcat</code></p>
+<p><b>Results:</b> validation PASS · build SUCCESSFUL · APK <code>14D2AD14…93217FB6</code> (2,813,502 B) with app.js matching the source · install, launch, home list, open lesson, draw, check and next step all PASS · no crash.</p>
+<p><b>Defects fixed:</b> P0-01 (startup crash), P0-02 (missing routes neutralised), P1-01 (stale APK).</p>
+<p><b>Outstanding:</b> guided A–E screens not built; other Step 00 items; photo, My Art and Grown-ups not smoke-tested; no physical-device test.</p>
+<p><b>Step verdict:</b> <span class="b PASS">PASS</span>: working debug APK delivered.</p>
+</div>
+
+</div>
+</body>
+</html>

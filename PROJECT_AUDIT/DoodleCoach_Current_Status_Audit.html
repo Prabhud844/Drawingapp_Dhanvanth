@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoodleCoach 1.1.0 — Current Status Audit</title>
+<style>
+:root{
+  --ink:#14152b;--muted:#5d617a;--line:#e2e4ee;--paper:#ffffff;--wash:#f6f7fb;
+  --violet:#5b4bdb;--violet-d:#3f32aa;--violet-w:#eeecff;--cyan:#0e8f9e;--cyan-w:#e2f7f8;
+  --amber:#a86400;--amber-w:#fff4d9;--red:#b3263f;--red-w:#ffe7eb;--green:#176b4a;--green-w:#e4f6ee;
+  --blue:#2258b8;--blue-w:#e7efff;--slate:#4a506e;--shadow:0 14px 38px rgba(20,21,43,.09);
+  --radius:16px;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.65 "Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--violet);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:12.5px/1.5 "Cascadia Mono",Consolas,"Courier New",monospace;background:#f1f2f8;border:1px solid #e6e7f1;border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#17182c;color:#eef0ff;border-radius:12px;padding:14px 16px;overflow:auto;font:12.5px/1.6 "Cascadia Mono",Consolas,monospace}
+pre code{background:none;border:0;color:inherit;padding:0}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h2{font-size:27px;letter-spacing:-.02em}
+h3{font-size:18px;margin-top:1.4em}
+h4{font-size:15px;margin-top:1.2em}
+p{margin:.55em 0 .9em}
+ul,ol{margin:.5em 0 1em;padding-left:1.25em}
+li{margin:.28em 0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));z-index:99}
+.hero{background:
+  radial-gradient(1100px 500px at 82% -10%,rgba(14,143,158,.26),transparent 60%),
+  radial-gradient(900px 480px at 8% 0%,rgba(122,99,255,.30),transparent 55%),
+  linear-gradient(135deg,#171635 0%,#29245e 56%,#123f50 100%);
+  color:#fff;padding:54px 0 42px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -62% 40%;height:320px;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);transform:rotate(-8deg)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:700;color:#cfcaff;margin-bottom:12px}
+.hero h1{font-size:clamp(31px,4.6vw,52px);letter-spacing:-.035em;max-width:900px;margin-bottom:10px}
+.hero .lede{font-size:17px;color:#dcd9ff;max-width:820px;margin:0 0 20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:650;letter-spacing:.01em}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#8ff0d2;box-shadow:0 0 0 3px rgba(143,240,210,.2)}
+.badge.warn .dot{background:#ffd47a}
+.badge.stop .dot{background:#ff8ca2}
+.meta{display:flex;flex-wrap:wrap;gap:18px 30px;font-size:12.5px;color:#c9c6ec;border-top:1px solid rgba(255,255,255,.16);padding-top:16px}
+.meta b{color:#fff;font-weight:650}
+.toc{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(20,21,43,.04)}
+.toc .wrap{display:flex;gap:5px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:thin}
+.toc a{white-space:nowrap;font-size:12px;font-weight:650;color:var(--slate);padding:6px 9px;border-radius:8px}
+.toc a:hover,.toc a.active{background:var(--violet-w);color:var(--violet-d);text-decoration:none}
+main{padding:30px 0 70px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;margin:0 0 20px;box-shadow:0 3px 12px rgba(20,21,43,.035);scroll-margin-top:64px}
+section>h2{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:18px}
+.snum{font:700 12px/1 "Cascadia Mono",Consolas,monospace;color:var(--violet);background:var(--violet-w);border:1px solid #ddd8ff;padding:6px 8px;border-radius:7px;letter-spacing:.03em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:12px;margin:16px 0 6px}
+.kpi{border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;background:linear-gradient(180deg,#fff,#fbfbfe)}
+.kpi .n{font-size:29px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--violet-d)}
+.kpi .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted);margin-top:6px}
+.kpi .s{font-size:11.5px;color:var(--muted);margin-top:4px}
+.kpi.bad .n{color:var(--red)}.kpi.warn .n{color:var(--amber)}.kpi.ok .n{color:var(--green)}
+.verdict{border-left:5px solid var(--red);background:linear-gradient(90deg,var(--red-w),#fff);padding:15px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.verdict strong{color:var(--red)}
+.callout{border-left:5px solid var(--violet);background:var(--violet-w);padding:14px 17px;border-radius:0 12px 12px 0;margin:16px 0}
+.callout.ok{border-color:var(--green);background:var(--green-w)}
+.callout.warn{border-color:var(--amber);background:var(--amber-w)}
+.callout.stop{border-color:var(--red);background:var(--red-w)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{border:1px solid var(--line);border-radius:13px;padding:16px 17px;background:#fcfcff}
+.panel h4{margin-top:0}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.055em;text-transform:uppercase;border-radius:999px;padding:4px 9px;border:1px solid transparent;white-space:nowrap}
+.pass{background:var(--green-w);color:var(--green);border-color:#bfe9d6}
+.partial{background:var(--amber-w);color:var(--amber);border-color:#f3dca0}
+.ni{background:#eceef7;color:#4d5275;border-color:#dcdfef}
+.fail{background:var(--red-w);color:var(--red);border-color:#f5c6cf}
+.blocked{background:#efe7ff;color:#52319f;border-color:#ddcffd}
+.unverified{background:var(--blue-w);color:var(--blue);border-color:#c8d9fb}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{background:#f5f6fb;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfbff}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tiny{font-size:11.5px;color:var(--muted)}
+.mono{font-family:"Cascadia Mono",Consolas,monospace;font-size:12px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;background:#f1f2f8;border:1px solid #e5e6f0;border-radius:5px;padding:1px 6px;color:#4b5070;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.filters button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--slate);font:650 12px/1 inherit;padding:8px 11px;border-radius:999px}
+.filters button:hover{background:var(--violet-w);border-color:#d8d2ff}
+.filters button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.flow .node{background:#fff;border:1px solid #d9d6ff;color:var(--violet-d);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}
+.flow .arr{color:#9b97c9;font-weight:800}
+.flow .node.missing{border-style:dashed;border-color:#e3b5be;background:#fff6f8;color:var(--red)}
+.bars{display:grid;gap:9px;margin:14px 0}
+.bar{display:grid;grid-template-columns:210px 1fr 48px;gap:10px;align-items:center;font-size:12.5px}
+.bar .track{height:12px;background:#eceef7;border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),#8c7cf0)}
+.bar .fill.g{background:linear-gradient(90deg,#17805a,#42b98a)}
+.bar .fill.a{background:linear-gradient(90deg,#b87500,#e0a42c)}
+.bar .fill.r{background:linear-gradient(90deg,#ae233c,#e1576e)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:11px;padding:0;margin:10px 0;background:#fff}
+details>summary{cursor:pointer;padding:12px 15px;font-weight:700;font-size:13.5px;color:var(--violet-d)}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details .inner{padding:14px 16px}
+.footer-note{font-size:12px;color:var(--muted);text-align:center;padding:8px 0 0}
+.top{position:fixed;right:18px;bottom:18px;z-index:50;border:1px solid #d9d5ff;background:#fff;color:var(--violet-d);border-radius:10px;padding:9px 12px;font:700 12px/1 inherit;box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.top.show{opacity:1;pointer-events:auto}
+@media(max-width:760px){
+  section{padding:21px 18px}.grid2,.grid3{grid-template-columns:1fr}.bar{grid-template-columns:135px 1fr 42px}
+  .meta{gap:10px 18px}.hero{padding:38px 0 30px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}.toc,.top,.progress,.filters{display:none!important}
+  .hero{background:#fff;color:#111;padding:0 0 18px;border-bottom:2px solid #333}
+  .hero .lede,.meta,.eyebrow{color:#333}.badge{color:#111;border-color:#999;background:#fff}
+  .badge .dot{background:#333}.badge.stop .dot,.badge.warn .dot{background:#333}
+  section{box-shadow:none;border:0;padding:0;margin:0 0 14px;break-inside:auto}
+  section>h2{break-after:avoid}.kpi,.panel,.tablewrap,details{break-inside:avoid}
+  details{open:true}details>summary{list-style:none}
+  details:not([open])>*{display:block}
+  a{color:#111}.pill{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Read-only project audit · 13 December 2026</div>
+    <h1>DoodleCoach 1.1.0<br>Current Status &amp; Release Readiness</h1>
+    <p class="lede">An evidence-based review of the Android app, its 40-lesson content library, the partially integrated guided-demo flow, the installed APK, and the path to a safe final release.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>Static &amp; build evidence reviewed</span>
+      <span class="badge warn"><span class="dot"></span>Guided demo incomplete</span>
+      <span class="badge stop"><span class="dot"></span>Not release-ready</span>
+      <span class="badge"><span class="dot"></span>No source or APK modified</span>
+    </div>
+    <div class="meta">
+      <div><b>Package</b> com.doodlecoach.app</div>
+      <div><b>Version</b> 1.1.0 (2)</div>
+      <div><b>Platform</b> Android 8.0–16 · API 26–36</div>
+      <div><b>Audit scope</b> Repository, build output, emulator, APK</div>
+      <div><b>Gate</b> Approval required before implementation</div>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Report contents">
+  <div class="wrap">
+    <a href="#s1">1 Summary</a><a href="#s2">2 Method</a><a href="#s3">3 Overview</a><a href="#s4">4 Architecture</a><a href="#s5">5 Build</a><a href="#s6">6 Lessons</a><a href="#s7">7 Features</a><a href="#s8">8 Demo A–E</a><a href="#s9">9 Voice</a><a href="#s10">10 Core</a><a href="#s11">11 UI/UX</a><a href="#s12">12 Code</a><a href="#s13">13 Runtime</a><a href="#s14">14 Privacy</a><a href="#s15">15 Evidence</a><a href="#s16">16 Defects</a><a href="#s17">17 Delivery</a><a href="#s18">18 Decision</a><a href="#apA">A–D</a>
+  </div>
+</nav>
+<main class="wrap">
+
+<section id="s1">
+  <h2><span class="snum">01</span>Executive Summary</h2>
+  <p>DoodleCoach has a complete lesson library and a substantial offline drawing application, but the repository is currently <strong>mid-integration</strong>. The guided demo flow from the lesson screen to the photo flow was only partly wired in the working tree. Its target screens, renderers, and action handlers are absent, and a navigation helper references an undeclared runtime variable.</p>
+  <div class="verdict"><strong>Release verdict: NOT RELEASABLE.</strong> The installed APK is a previously built, older artifact that predates the current source edits. It can launch, but it does not represent the working tree and does not contain the new guided-demo flow. The source must be completed, rebuilt, installed, and tested before any final-delivery claim.</div>
+  <div class="kpis">
+    <div class="kpi ok"><div class="n">40 / 200</div><div class="l">Lessons / steps</div><div class="s">Content validated</div></div>
+    <div class="kpi ok"><div class="n">120</div><div class="l">Photo questions</div><div class="s">Lesson data complete</div></div>
+    <div class="kpi ok"><div class="n">377</div><div class="l">Shape codes</div><div class="s">Drawing vocabulary</div></div>
+    <div class="kpi warn"><div class="n">50%</div><div class="l">Feature ratio</div><div class="s">15 of 30 assessed features pass</div></div>
+    <div class="kpi bad"><div class="n">2 × P0</div><div class="l">Critical defects</div><div class="s">Navigation + missing demo engine</div></div>
+    <div class="kpi bad"><div class="n">0 / 5</div><div class="l">Demo screens</div><div class="s">A–E not implemented</div></div>
+    <div class="kpi warn"><div class="n">7 / 17</div><div class="l">Required documents</div><div class="s">10 missing</div></div>
+    <div class="kpi bad"><div class="n">0</div><div class="l">Delivery packages</div><div class="s">FINAL_DELIVERY absent</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4>What is strong</h4>
+      <ul>
+        <li>All 40 lessons, 200 steps, 120 photo prompts, and 377 codes validate.</li>
+        <li>The core player, canvas, shape engine, TTS, progress, settings, camera intent, and gallery paths exist.</li>
+        <li>The app is offline-first and declares no INTERNET permission.</li>
+        <li>The current source is syntactically valid and the lint report shows 0 errors.</li>
+        <li>Recoverable baseline and pre-change checkpoints exist.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>What blocks a release</h4>
+      <ul>
+        <li><strong>P0-01:</strong> <code>stopLessonActivity()</code> reads undeclared <code>D</code>, so navigation throws.</li>
+        <li><strong>P0-02:</strong> Screens <code>intro</code>, <code>demo</code>, <code>photoIntro</code>, <code>camera</code>, their renderers, and their actions are missing.</li>
+        <li><strong>P1-01:</strong> The APK and source are not the same build.</li>
+        <li><strong>P1-02:</strong> The camera is a system-intent handoff, not an in-app preview.</li>
+        <li><strong>P2-01:</strong> Ten required documents and the delivery folder are missing.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Read-only boundary observed.</strong> This audit created only the <code>PROJECT_AUDIT</code> folder and this report. It did not edit Kotlin, JavaScript, HTML, CSS, Gradle, lesson data, the manifest, or the APK. The implementation gate remains closed pending approval.</div>
+
+  <h3>Coverage at a glance</h3>
+  <div class="bars">
+    <div class="bar"><span>Passing features</span><div class="track"><div class="fill g" style="width:43%"></div></div><b>15</b></div>
+    <div class="bar"><span>Partial features</span><div class="track"><div class="fill a" style="width:14%"></div></div><b>5</b></div>
+    <div class="bar"><span>Not implemented</span><div class="track"><div class="fill" style="width:29%"></div></div><b>10</b></div>
+    <div class="bar"><span>Failing features</span><div class="track"><div class="fill r" style="width:6%"></div></div><b>2</b></div>
+    <div class="bar"><span>Blocked / unverified</span><div class="track"><div class="fill" style="width:9%"></div></div><b>3</b></div>
+  </div>
+  <p class="tiny">Feature ratio uses PASS ÷ (PASS + PARTIAL + NOT IMPLEMENTED) = 15 ÷ 30 = 50.0%. Blocked and unverified rows are reported separately and are not counted as passes.</p>
+</section>
+<section id="s2">
+  <h2><span class="snum">02</span>Scope, Method &amp; Evidence Standard</h2>
+  <p>This review answers a narrow question: <em>what is the true current state of DoodleCoach, and can it be called finished?</em> It combines repository inspection, static validation, build and lint outputs, APK inspection, emulator state, and the evidence already captured in the project. It does not claim a full manual test of every lesson on physical hardware.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>In scope</h4>
+      <ul>
+        <li>Android project structure, manifest, Gradle configuration, and source inventory.</li>
+        <li>Lesson data integrity and shape-code coverage.</li>
+        <li>Guided demo integration state (Screens A–E).</li>
+        <li>Navigation and renderer registration in <code>app.js</code>.</li>
+        <li>Build, lint, APK identity, and emulator installation state.</li>
+        <li>Security and privacy posture observable from static files.</li>
+        <li>Documentation and delivery readiness.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Out of scope / not claimed</h4>
+      <ul>
+        <li>Physical-device camera optics, autofocus, or real paper capture quality.</li>
+        <li>Exhaustive manual playthrough of all 40 lessons.</li>
+        <li>Formal accessibility certification or child-safety certification.</li>
+        <li>Play Store policy review or production signing.</li>
+        <li>Runtime network forensics beyond static permission inspection.</li>
+        <li>Any modification, fix, rebuild, or deployment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Evidence labels used in this report</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Label</th><th>Meaning</th><th>How it is used</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill pass">PASS</span></td><td>Feature exists and is supported by prior verification, build output, or direct static evidence.</td><td>Counted in the feature ratio.</td></tr>
+        <tr><td><span class="pill partial">PARTIAL</span></td><td>Some components exist, but the user-visible feature is incomplete or not end-to-end verified.</td><td>Counted in the feature ratio; not treated as complete.</td></tr>
+        <tr><td><span class="pill ni">NOT IMPLEMENTED</span></td><td>No implementation exists in the current working tree.</td><td>Counted in the feature ratio.</td></tr>
+        <tr><td><span class="pill fail">FAIL</span></td><td>The current implementation is broken or contradicts a release requirement.</td><td>Counted as a defect; blocks release.</td></tr>
+        <tr><td><span class="pill blocked">BLOCKED</span></td><td>Cannot be completed under the chosen design or in the available environment.</td><td>Reported separately; not counted as a pass.</td></tr>
+        <tr><td><span class="pill unverified">UNVERIFIED</span></td><td>Evidence is insufficient to assert success or failure.</td><td>Reported separately; requires a named test.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Previously completed vs. performed in this audit</h3>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Previously completed</h4>
+      <ul>
+        <li>Nine Stage-1 edits to <code>app.js</code>.</li>
+        <li>Clean <code>assembleDebug</code> and <code>lintDebug</code> builds.</li>
+        <li>Install and launch on the API 36 emulator with no fatal crash in the tested path.</li>
+        <li>Baseline screenshots and lesson-content validation.</li>
+        <li>Establishment of baseline and checkpoint folders.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Performed during this audit</h4>
+      <ul>
+        <li>Recomputed file sizes, hashes, and line counts.</li>
+        <li>Re-derived lesson, step, photo, and shape totals.</li>
+        <li>Re-ran <code>node --check app.js</code> and read the lint report.</li>
+        <li>Inspected the APK’s embedded <code>app.js</code> and proved it differs from source.</li>
+        <li>Confirmed the missing screens, renderers, and actions by search.</li>
+        <li>Confirmed the undeclared <code>D</code> navigation defect.</li>
+        <li>Checked package identity, emulator identity, and delivery folders.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn"><strong>Important distinction.</strong> A <span class="pill pass">PASS</span> in this report means “supported by existing evidence,” not “freshly re-tested end-to-end in this audit.” The report says so wherever the basis is static or historical.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="snum">03</span>Project Overview</h2>
+  <p>DoodleCoach is a native Android shell around a local WebView application. The native layer provides assets, file and camera bridges, speech, storage, and lifecycle handling. The web layer owns the UI, lesson flow, drawing surface, animations, and local persistence.</p>
+  <div class="grid3">
+    <div class="panel"><h4>Product identity</h4><p class="tiny">Package</p><p class="mono">com.doodlecoach.app</p><p class="tiny">Version</p><p class="mono">1.1.0 (versionCode 2)</p></div>
+    <div class="panel"><h4>Learning content</h4><p class="tiny">Library</p><p><strong>40 lessons</strong> across 8 categories</p><p class="tiny">Practice surface</p><p><strong>200 steps</strong> and <strong>377 shape codes</strong></p></div>
+    <div class="panel"><h4>Photo extension</h4><p class="tiny">Prompts</p><p><strong>120 photo questions</strong></p><p class="tiny">Analysis</p><p>On-device heuristic client; no cloud dependency declared</p></div>
+  </div>
+
+  <h3>Intended learner journey</h3>
+  <div class="flow">
+    <span class="node">Home</span><span class="arr">→</span>
+    <span class="node">Category / lesson</span><span class="arr">→</span>
+    <span class="node">Step-by-step drawing</span><span class="arr">→</span>
+    <span class="node">Finish</span><span class="arr">→</span>
+    <span class="node missing">Photo intro (C)</span><span class="arr">→</span>
+    <span class="node missing">Camera staging (D)</span><span class="arr">→</span>
+    <span class="node missing">Photo preview (E)</span><span class="arr">→</span>
+    <span class="node">Compare &amp; save</span>
+  </div>
+  <p>The intended guided-demo branch adds two earlier screens: <strong>A</strong>, a materials check (“Do you have pencil and paper?”), and <strong>B</strong>, an immersive demonstration before the child draws. The current source routes toward those screens but does not contain their implementations.</p>
+
+  <h3>Current maturity by area</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Area</th><th>State</th><th>Summary</th></tr></thead>
+      <tbody>
+        <tr><td>Lesson content</td><td><span class="pill pass">Complete</span></td><td>40 / 200 / 120 / 377 all re-derived and consistent.</td></tr>
+        <tr><td>Core drawing app</td><td><span class="pill pass">Largely complete</span></td><td>Player, canvas, shape engine, progress, settings, voice, and storage exist.</td></tr>
+        <tr><td>Guided demo A–E</td><td><span class="pill ni">Not implemented</span></td><td>Routes exist; screens, renderers, controls, and actions do not.</td></tr>
+        <tr><td>Navigation runtime</td><td><span class="pill fail">Broken</span></td><td>Undeclared <code>D</code> is read on the first navigation call.</td></tr>
+        <tr><td>Visual redesign</td><td><span class="pill ni">Not started</span></td><td>Stage-1 CSS and the broader Simply Draw–inspired redesign are pending.</td></tr>
+        <tr><td>APK parity</td><td><span class="pill fail">Mismatch</span></td><td>Installed APK embeds the baseline <code>app.js</code>, not current source.</td></tr>
+        <tr><td>Documentation</td><td><span class="pill partial">7 / 17</span></td><td>Core build notes exist; release, test, privacy, and coverage reports are missing.</td></tr>
+        <tr><td>Delivery package</td><td><span class="pill ni">Absent</span></td><td>No <code>FINAL_DELIVERY</code> folder.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="snum">04</span>Architecture &amp; File Inventory</h2>
+  <p>The architecture is deliberately simple: one <code>Activity</code>, one JavaScript bridge, and a local asset bundle. That is appropriate for an offline children’s drawing app. The risk is concentration: the web layer is a single large script, so a missing declaration or renderer can break navigation globally.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Native layer</h4>
+      <ul>
+        <li><code>MainActivity.kt</code> — WebView host, asset loading, lifecycle, camera result handling, speech readiness.</li>
+        <li><code>Bridge.kt</code> — JavaScript interface for capture, gallery, storage, speech, haptics, and file I/O.</li>
+        <li><code>AndroidManifest.xml</code> — no INTERNET permission; no CAMERA permission; intent queries for camera, gallery, and TTS.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Web layer</h4>
+      <ul>
+        <li><code>index.html</code> — mount points, CSP, hidden file inputs.</li>
+        <li><code>app.js</code> — router, screens, actions, lesson player, drawing surface, effects.</li>
+        <li><code>styles.css</code> — layout, visual system, responsive rules.</li>
+        <li><code>lessons.js</code>, <code>shapes.js</code>, <code>voice.js</code>, <code>ai.js</code>, <code>store.js</code> — content and services.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Key file evidence</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>File</th><th class="num">Bytes</th><th>Lines</th><th>SHA-256 (short)</th><th>Observation</th></tr></thead>
+      <tbody>
+        <tr><td><code>app.js</code></td><td class="num">63,525</td><td>942</td><td class="mono">06DEB1A8…A280</td><td>Current working tree; syntactically valid, runtime-incomplete.</td></tr>
+        <tr><td><code>voice.js</code></td><td class="num">4,693</td><td>—</td><td class="mono">D3BD11C7…7EEE</td><td>Current; TTS helper and duration estimate.</td></tr>
+        <tr><td><code>MainActivity.kt</code></td><td class="num">13,387</td><td>—</td><td class="mono">FC6E09CD…A880</td><td>Camera cleanup, Bundle guard, WebView setup.</td></tr>
+        <tr><td><code>Bridge.kt</code></td><td class="num">8,430</td><td>—</td><td class="mono">BD4D7267…92CF</td><td>Bridge methods; references <code>DCApp</code>.</td></tr>
+        <tr><td><code>index.html</code></td><td class="num">1,314</td><td>—</td><td class="mono">F477309F…5B79</td><td>Local asset shell and CSP.</td></tr>
+        <tr><td><code>styles.css</code></td><td class="num">8,605</td><td>107</td><td class="mono">377022AF…7C9A</td><td>Unchanged; Stage-1 CSS not appended.</td></tr>
+        <tr><td><code>lessons.js</code></td><td class="num">24,108</td><td>—</td><td class="mono">04AED451…4BBE</td><td>Content source; 40 lessons.</td></tr>
+        <tr><td><code>shapes.js</code></td><td class="num">7,691</td><td>—</td><td class="mono">28DF0866…DBDB</td><td>377 codes; 0–200 coordinate space.</td></tr>
+        <tr><td><code>ai.js</code></td><td class="num">25,735</td><td>—</td><td class="mono">B3206F1D…847D</td><td>Local photo-analysis behavior.</td></tr>
+        <tr><td><code>store.js</code></td><td class="num">12,336</td><td>—</td><td class="mono">C3EA1E5F…FBA7</td><td>Persistence and image compression.</td></tr>
+        <tr><td><code>validate.js</code></td><td class="num">5,179</td><td>—</td><td class="mono">87E9E0D1…22A9</td><td>Static validator; writes nothing.</td></tr>
+        <tr><td><code>AndroidManifest.xml</code></td><td class="num">2,360</td><td>—</td><td class="mono">6B32D36D…3BA2</td><td>Privacy-conscious manifest.</td></tr>
+        <tr><td><code>app/build.gradle.kts</code></td><td class="num">1,980</td><td>—</td><td class="mono">8DA3E188…D0D9</td><td>SDK 36, min 26, Java 17.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tiny">Short hashes are display-only. Full digests are retained in Appendix A and in the source evidence captured during the audit.</p>
+
+  <h3>Verified JavaScript integration points</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Location</th><th>Observed code / behavior</th><th>Audit meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>app.js:74–79</code></td><td><code>nav()</code> starts with <code>stopLessonActivity()</code> at line 75.</td><td>Every navigation enters the broken helper.</td></tr>
+        <tr><td><code>app.js:88–93</code></td><td><code>back()</code> calls <code>stopLessonActivity()</code> at line 91.</td><td>Back navigation is also affected.</td></tr>
+        <tr><td><code>app.js:80–87</code></td><td><code>render()</code> builds body classes at line 82.</td><td>New screens are named in the class list but not registered.</td></tr>
+        <tr><td><code>app.js:143</code></td><td><code>ACT.open</code> routes to <code>intro</code>.</td><td>Entry point for Screen A exists.</td></tr>
+        <tr><td><code>app.js:432</code></td><td><code>finishLesson</code> routes to <code>photoIntro</code>.</td><td>Entry point for Screen C exists.</td></tr>
+        <tr><td><code>app.js:497</code></td><td><code>ACT.photo</code> routes to <code>photo</code>.</td><td>Entry point for Screen E exists.</td></tr>
+        <tr><td><code>app.js:799–803</code></td><td><code>ACT.selftest</code> ends at 799; MAKER block starts at 801.</td><td>Verified insertion anchor for the demo engine.</td></tr>
+        <tr><td><code>app.js:190</code></td><td><code>if (D)</code> inside <code>stopLessonActivity()</code>.</td><td>Only case-sensitive use; <code>D</code> is never declared.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="snum">05</span>Build &amp; Environment</h2>
+  <p>The project is configured as a modern Android build, but the current APK is not a build of the current web assets. This is the single most important release-integrity finding after the navigation defect.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Toolchain</h4>
+      <ul>
+        <li>Windows 10 amd64; PowerShell 5.1.</li>
+        <li>JDK 21 at <code>C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot</code>.</li>
+        <li>Node <code>v26.13.1</code>; npm <code>11.20.0</code>.</li>
+        <li>Android SDK at <code>E:\Android\Sdk</code>; emulator <code>emulator-5554</code>.</li>
+        <li>opencode <code>1.19.6</code>; selected model <code>opencode/deepseek-v4.1-flash-free</code>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>App configuration</h4>
+      <ul>
+        <li><code>compileSdk = 36</code>; <code>targetSdk = 36</code>; <code>minSdk = 26</code>.</li>
+        <li><code>versionCode = 2</code>; <code>versionName = "1.1.0"</code>.</li>
+        <li>Java 17 source/target compatibility.</li>
+        <li>Release build enables minify and resource shrinking.</li>
+        <li><code>noCompress</code> includes <code>js</code>, <code>css</code>, <code>html</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Build and validation status</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Check</th><th>Result</th><th>Evidence / note</th></tr></thead>
+      <tbody>
+        <tr><td><code>node --check app.js</code></td><td><span class="pill pass">Exit 0</span></td><td>Syntax only; does not prove runtime safety.</td></tr>
+        <tr><td><code>node tools/validate.js</code></td><td><span class="pill pass">PASS</span></td><td>40 lessons · 200 steps · 120 photo questions · 377 shape codes.</td></tr>
+        <tr><td>Clean debug build</td><td><span class="pill pass">Success</span></td><td>Prior run: <code>BUILD SUCCESSFUL</code> in 19 s.</td></tr>
+        <tr><td>Lint</td><td><span class="pill pass">0 errors / 5 warnings</span></td><td><code>lint-results-debug.txt</code>; warnings are dependency-related.</td></tr>
+        <tr><td>Current APK</td><td><span class="pill fail">Stale</span></td><td>Built 09:19:03, before the current source edits; embeds baseline <code>app.js</code>.</td></tr>
+        <tr><td>APK / source parity</td><td><span class="pill fail">Mismatch</span></td><td>APK asset 63,037 B / <code>9D4DEADF…C012</code> vs source 63,525 B / <code>06DEB1A8…A280</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout stop"><strong>Do not distribute the current APK as final.</strong> It is a healthy older build, but it cannot demonstrate the new flow. Any install test of the new source requires a fresh build; any final APK claim requires a fresh build, install, smoke test, and digest record.</div>
+
+  <h3>Emulator and installed package</h3>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Device</h4>
+      <ul>
+        <li>Serial <code>emulator-5554</code>; state <code>device</code>.</li>
+        <li>Model <code>sdk_gphone64_x86_64</code>.</li>
+        <li>Android 16 / API 36.</li>
+        <li>Display 1080 × 1920.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Installed package</h4>
+      <ul>
+        <li><code>com.doodlecoach.app</code>, versionName <code>1.1.0</code>, versionCode 2.</li>
+        <li><code>minSdk 26</code>, <code>targetSdk 36</code>.</li>
+        <li>Install/launch evidence: no fatal error in the tested path.</li>
+        <li>WebView automation limited; coordinate taps and CDP used.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="s6">
+  <h2><span class="snum">06</span>Lesson Content Validation</h2>
+  <p>The content library is the strongest part of the project. All required totals were independently re-derived from <code>lessons.js</code> during this audit, and the project’s validator agrees with them.</p>
+  <div class="kpis">
+    <div class="kpi ok"><div class="n">40</div><div class="l">Lessons</div><div class="s">Eight categories</div></div>
+    <div class="kpi ok"><div class="n">200</div><div class="l">Steps</div><div class="s">Average 5.0 per lesson</div></div>
+    <div class="kpi ok"><div class="n">120</div><div class="l">Photo questions</div><div class="s">Average 3.0 per lesson</div></div>
+    <div class="kpi ok"><div class="n">377</div><div class="l">Shape codes</div><div class="s">Referenced by lesson steps</div></div>
+  </div>
+
+  <h3>Distribution by category</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Category</th><th class="num">Lessons</th><th class="num">Steps</th><th class="num">Photo questions</th><th>Representative lesson IDs</th></tr></thead>
+      <tbody>
+        <tr><td>Animals</td><td class="num">9</td><td class="num">54</td><td class="num">27</td><td><code>cat, fish, bird, frog, bunny, dog, bee, turtle, butterfly</code></td></tr>
+        <tr><td>Nature</td><td class="num">6</td><td class="num">30</td><td class="num">18</td><td><code>tree, flower, sun, cloud, mushroom, mountain</code></td></tr>
+        <tr><td>Space</td><td class="num">4</td><td class="num">22</td><td class="num">12</td><td><code>rocket, planet, moon, robot</code></td></tr>
+        <tr><td>Food</td><td class="num">5</td><td class="num">21</td><td class="num">15</td><td><code>icecream, apple, cupcake, pizza, banana</code></td></tr>
+        <tr><td>Vehicles</td><td class="num">5</td><td class="num">27</td><td class="num">15</td><td><code>car, boat, bus, train, bike</code></td></tr>
+        <tr><td>Faces</td><td class="num">2</td><td class="num">10</td><td class="num">6</td><td><code>smile, sleepy</code></td></tr>
+        <tr><td>Fun</td><td class="num">6</td><td class="num">27</td><td class="num">18</td><td><code>heart, star, crown, rainbow, house, snowman</code></td></tr>
+        <tr><td>ABC 123</td><td class="num">3</td><td class="num">9</td><td class="num">9</td><td><code>lettera, num1, num2</code></td></tr>
+        <tr><td><strong>Total</strong></td><td class="num"><strong>40</strong></td><td class="num"><strong>200</strong></td><td class="num"><strong>120</strong></td><td>All required IDs present</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4>What was verified</h4>
+      <ul>
+        <li>Lesson constructor shape at <code>lessons.js:15</code>: <code>L(id, n, c, l, em, s, q, cheer)</code>.</li>
+        <li>Every lesson has a title, category, emoji, step list, photo prompts, and cheer text.</li>
+        <li>Step shape is <code>[label, codes[]]</code>; codes resolve through <code>shapes.js</code>.</li>
+        <li>All 40 lesson IDs are unique.</li>
+        <li>Validator output matches the independently counted totals.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>What is not verified</h4>
+      <ul>
+        <li>Artistic quality or age appropriateness of every illustration.</li>
+        <li>That every lesson is pedagogically well sequenced.</li>
+        <li>That every shape code renders as intended on a physical display.</li>
+        <li>A manual playthrough of all 40 lessons after the demo engine is added.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout ok"><strong>Content gate: PASS.</strong> The required 40 / 200 / 120 / 377 invariants are intact. Future edits must preserve them and re-run <code>node tools/validate.js</code>.</div>
+</section>
+
+<section id="s7">
+  <h2><span class="snum">07</span>Feature Completion Matrix</h2>
+  <p>Thirty-five user-visible or release-critical features were assessed. The ratio is deliberately conservative: completed A–E screens are not counted as passes, and blocked or unverified rows are excluded from the ratio rather than treated as success.</p>
+  <div class="kpis">
+    <div class="kpi ok"><div class="n">15</div><div class="l">Pass</div><div class="s">Existing evidence</div></div>
+    <div class="kpi warn"><div class="n">5</div><div class="l">Partial</div><div class="s">Incomplete end-to-end</div></div>
+    <div class="kpi"><div class="n">10</div><div class="l">Not implemented</div><div class="s">A–E and demo controls</div></div>
+    <div class="kpi bad"><div class="n">2</div><div class="l">Fail</div><div class="s">Navigation + APK parity</div></div>
+    <div class="kpi"><div class="n">1</div><div class="l">Blocked</div><div class="s">Hardware preview</div></div>
+    <div class="kpi"><div class="n">2</div><div class="l">Unverified</div><div class="s">Device E2E + delivery</div></div>
+  </div>
+
+  <div class="filters" id="featureFilters" aria-label="Filter feature table">
+    <button class="on" data-filter="all">All 35</button>
+    <button data-filter="pass">Pass 15</button>
+    <button data-filter="partial">Partial 5</button>
+    <button data-filter="ni">Not implemented 10</button>
+    <button data-filter="fail">Fail 2</button>
+    <button data-filter="blocked">Blocked 1</button>
+    <button data-filter="unverified">Unverified 2</button>
+  </div>
+  <div class="tablewrap">
+    <table id="featureTable">
+      <thead><tr><th>ID</th><th>Feature</th><th>Status</th><th>Evidence / gap</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr data-status="pass"><td class="mono">F01</td><td>Lesson data integrity</td><td><span class="pill pass">Pass</span></td><td>40 lessons, 200 steps, 120 prompts, 377 codes validate.</td><td>Audit + prior</td></tr>
+        <tr data-status="pass"><td class="mono">F02</td><td>Category and library navigation</td><td><span class="pill pass">Pass</span></td><td>Home, category, and lesson entry exist in existing screens.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F03</td><td>Lesson player step flow</td><td><span class="pill pass">Pass</span></td><td>Step advance, previous, replay, and finish logic exist.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F04</td><td>Drawing canvas and brush input</td><td><span class="pill pass">Pass</span></td><td>Touch drawing, undo, clear, and brush settings exist.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F05</td><td>Shape-code rendering engine</td><td><span class="pill pass">Pass</span></td><td><code>Shapes.sample</code>, <code>length</code>, <code>start</code>, <code>svgPaths</code> present.</td><td>Audit</td></tr>
+        <tr data-status="pass"><td class="mono">F06</td><td>Progress save and resume</td><td><span class="pill pass">Pass</span></td><td>Progress model and save helpers exist.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F07</td><td>Settings persistence</td><td><span class="pill pass">Pass</span></td><td>Defaults, load, save, and apply settings paths exist.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F08</td><td>Voice output (TTS)</td><td><span class="pill pass">Pass</span></td><td><code>Voice.say</code>, <code>stop</code>, and duration estimate exist.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F09</td><td>Sound effects and haptics</td><td><span class="pill pass">Pass</span></td><td>SFX helper and vibration path exist; safe when unavailable.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F10</td><td>Photo analysis pipeline</td><td><span class="pill pass">Pass</span></td><td>Local analysis and reshoot behavior exist in <code>ai.js</code>.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F11</td><td>Gallery import</td><td><span class="pill pass">Pass</span></td><td>Gallery picker intent and result path exist.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F12</td><td>Custom / maker lessons</td><td><span class="pill pass">Pass</span></td><td>Maker screen and custom lesson storage exist.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F13</td><td>Grown-ups gate</td><td><span class="pill pass">Pass</span></td><td>Hold-to-enter gate exists for grown-up areas.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F14</td><td>Home and parent navigation</td><td><span class="pill pass">Pass</span></td><td>Tabs, home screen, and back stack exist in existing screens.</td><td>Existing</td></tr>
+        <tr data-status="pass"><td class="mono">F15</td><td>Static validation suite</td><td><span class="pill pass">Pass</span></td><td><code>node tools/validate.js</code> returns PASS with exact totals.</td><td>Audit</td></tr>
+
+        <tr data-status="partial"><td class="mono">F16</td><td>Lesson-to-demo routing contract</td><td><span class="pill partial">Partial</span></td><td>Routes to <code>intro</code> and <code>photoIntro</code> exist; targets are absent.</td><td>Audit</td></tr>
+        <tr data-status="partial"><td class="mono">F17</td><td>System camera handoff</td><td><span class="pill partial">Partial</span></td><td>Capture intent and result bridge exist; no in-app preview.</td><td>Existing</td></tr>
+        <tr data-status="partial"><td class="mono">F18</td><td>Voice narration and caption contract</td><td><span class="pill partial">Partial</span></td><td>TTS exists; demo-synchronised captions do not.</td><td>Existing + audit</td></tr>
+        <tr data-status="partial"><td class="mono">F19</td><td>Child feedback and reinforcement</td><td><span class="pill partial">Partial</span></td><td>Stars and cheers exist; final A–E feedback path is incomplete.</td><td>Existing</td></tr>
+        <tr data-status="partial"><td class="mono">F20</td><td>Accessibility and reduced motion</td><td><span class="pill partial">Partial</span></td><td>Settings include big text and reduced motion; full demo behavior unverified.</td><td>Static</td></tr>
+
+        <tr data-status="ni"><td class="mono">F21</td><td>Screen A — materials intro</td><td><span class="pill ni">Not implemented</span></td><td><code>SCREENS.intro</code> and <code>ACT.introYes/introNo</code> absent.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F22</td><td>Screen B — guided demo playback</td><td><span class="pill ni">Not implemented</span></td><td><code>SCREENS.demo</code> and demo markup absent.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F23</td><td>Screen C — photo intro</td><td><span class="pill ni">Not implemented</span></td><td><code>SCREENS.photoIntro</code> and <code>camOpen/camSkip</code> absent.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F24</td><td>Screen D — camera staging</td><td><span class="pill ni">Not implemented</span></td><td><code>SCREENS.camera</code>, guide overlay, and capture actions absent.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F25</td><td>Screen E — photo preview</td><td><span class="pill ni">Not implemented</span></td><td><code>renderPreview</code> and <code>photoUse/photoRetake</code> absent.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F26</td><td>Demo controls</td><td><span class="pill ni">Not implemented</span></td><td>Play, pause, replay, done, progress, elapsed/total time absent.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F27</td><td>Demo renderer and timing plan</td><td><span class="pill ni">Not implemented</span></td><td>No <code>demoPlan</code>, <code>demoRender</code>, or animation loop.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F28</td><td>Caption UI</td><td><span class="pill ni">Not implemented</span></td><td>No caption element or captions toggle handler.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F29</td><td>New screen registration and renderer</td><td><span class="pill ni">Not implemented</span></td><td><code>SCREENS</code> lacks all four new screens; renderer lacks preview branch.</td><td>Audit</td></tr>
+        <tr data-status="ni"><td class="mono">F30</td><td>Guided-demo coverage for 40 lessons</td><td><span class="pill ni">Not implemented</span></td><td>No engine exists, so per-lesson demo coverage is zero.</td><td>Audit</td></tr>
+
+        <tr data-status="fail"><td class="mono">F31</td><td>Navigation runtime stability</td><td><span class="pill fail">Fail</span></td><td><code>if (D)</code> reads an undeclared variable on every nav/back.</td><td>Audit</td></tr>
+        <tr data-status="fail"><td class="mono">F32</td><td>APK and source parity</td><td><span class="pill fail">Fail</span></td><td>APK embeds 63,037-byte baseline script; source is 63,525 bytes.</td><td>Audit</td></tr>
+        <tr data-status="blocked"><td class="mono">F33</td><td>In-app camera hardware preview</td><td><span class="pill blocked">Blocked</span></td><td>No CAMERA permission by design; system intent only.</td><td>Design</td></tr>
+        <tr data-status="unverified"><td class="mono">F34</td><td>Physical-device camera/gallery round-trip</td><td><span class="pill unverified">Unverified</span></td><td>Emulator has no real camera feed; requires physical test.</td><td>Unknown</td></tr>
+        <tr data-status="unverified"><td class="mono">F35</td><td>Final delivery package integrity</td><td><span class="pill unverified">Unverified</span></td><td><code>FINAL_DELIVERY</code> does not exist; no final APK digest record.</td><td>Absent</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tiny">Ratio: 15 PASS ÷ 30 assessable (PASS + PARTIAL + NOT IMPLEMENTED) = 50.0%. The two failing rows block release. Blocked and unverified rows require separate evidence.</p>
+</section>
+<section id="s8">
+  <h2><span class="snum">08</span>Guided Demo A–E: Integration Status</h2>
+  <p>The guided-demo flow is the main unfinished product feature. The working tree already points at the new screens, but the screens themselves are not present. This produces a navigation dead end: the app can request a screen that the renderer does not know how to draw.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Screen</th><th>Purpose</th><th>Required implementation</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong> Materials</td><td>Ask whether the child has pencil and paper.</td><td><code>SCREENS.intro</code>, pencil/paper illustration, YES/NO, voice prompt, <code>ACT.introYes/introNo</code>.</td><td><span class="pill ni">Missing</span></td></tr>
+        <tr><td><strong>B</strong> Demo</td><td>Show the drawing before the child tries it.</td><td><code>SCREENS.demo</code>, animated shape paths, play/pause/replay, progress, elapsed/total time, captions, voice.</td><td><span class="pill ni">Missing</span></td></tr>
+        <tr><td><strong>C</strong> Photo intro</td><td>Transition from drawing to photo evidence.</td><td><code>SCREENS.photoIntro</code>, camera illustration, capture/gallery choices, skip/close.</td><td><span class="pill ni">Missing</span></td></tr>
+        <tr><td><strong>D</strong> Camera staging</td><td>Help the child frame the paper.</td><td><code>SCREENS.camera</code>, dark overlay, paper guide, capture, gallery, close.</td><td><span class="pill ni">Missing</span></td></tr>
+        <tr><td><strong>E</strong> Photo preview</td><td>Confirm or retake the photo.</td><td><code>renderPreview</code>, preview image, retake, confirm/save, positive feedback.</td><td><span class="pill ni">Missing</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Current routing behavior</h3>
+  <div class="flow">
+    <span class="node">ACT.open</span><span class="arr">→</span><span class="node missing">intro</span><span class="arr">→</span><span class="node missing">demo</span><span class="arr">→</span><span class="node">lesson</span><span class="arr">→</span><span class="node">finishLesson</span><span class="arr">→</span><span class="node missing">photoIntro</span><span class="arr">→</span><span class="node missing">camera</span><span class="arr">→</span><span class="node missing">photo</span>
+  </div>
+  <p><code>ACT.open</code> at <code>app.js:143</code> sends the learner to <code>intro</code>. <code>finishLesson</code> at <code>app.js:432</code> sends the learner to <code>photoIntro</code>. <code>ACT.photo</code> at <code>app.js:497</code> sends the learner to <code>photo</code>. None of those destinations is registered in <code>SCREENS</code>; the renderer and the action map have no matching entries. The result is an “Oops!” path at best and a blank/failed state at worst.</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4>Why the navigation breaks first</h4>
+      <p><code>nav()</code> calls <code>stopLessonActivity()</code> before it resolves the destination. That helper contains <code>if (D)</code> at line 190, but <code>D</code> is never declared. Reading an undeclared identifier throws a <code>ReferenceError</code> regardless of strict mode. Therefore the app can fail before the missing-screen issue is even reached.</p>
+    </div>
+    <div class="panel">
+      <h4>Why syntax checks did not catch it</h4>
+      <p><code>node --check app.js</code> only parses. An undeclared variable is legal at parse time and only fails when the line executes. This is why the source can pass syntax validation and still be broken at runtime.</p>
+    </div>
+  </div>
+
+  <h3>Verified insertion point for the fix</h3>
+  <p>The new engine belongs after the existing self-test action and before the MAKER block:</p>
+  <pre><code>799:   };
+800:
+801:  /* ------------------------------------------------------------------ MAKER */
+802:  var M = null;
+803:  SCREENS.maker = function () {</code></pre>
+  <p>The planned block includes: a demo state object, duration formatter, pencil/paper and camera illustrations, four screen renderers, a per-lesson timing plan, an animation renderer, play/pause/replay/stop controls, a preview renderer, and all missing actions. It must not write into <code>#say</code> directly or speak inside the animation loop; speech belongs to step transitions only.</p>
+
+  <div class="callout warn"><strong>A–E status: 0 of 5 screens complete.</strong> The routes are a contract, not a feature. No claim of a guided demo should be made until the screens exist, are registered, and pass an end-to-end smoke test.</div>
+</section>
+
+<section id="s9">
+  <h2><span class="snum">09</span>Voice Teacher &amp; Narration</h2>
+  <p>Voice output exists and is offline-capable through Android TTS. What is missing is the teacher layer for the demo: synchronised captions, step-aware narration, and controls that make the experience predictable for a young child.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Existing voice capabilities</h4>
+      <ul>
+        <li><code>Voice.init</code>, <code>Voice.say</code>, and <code>Voice.stop</code>.</li>
+        <li>Duration estimate: <code>estMs(text, rate) = 900 + words × 430 / max(0.4, rate)</code>.</li>
+        <li><code>speak()</code> is safe when <code>#say</code> is missing.</li>
+        <li>Word highlighting exists for ordinary narration.</li>
+        <li>Settings include rate, pitch, repeat, and voice on/off.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Missing teacher behavior</h4>
+      <ul>
+        <li>One instruction at a time, timed to the demo step.</li>
+        <li>Play, pause, resume, repeat, and stop for narration.</li>
+        <li>Captions that match the spoken step.</li>
+        <li>Caption toggle and a child-readable caption area.</li>
+        <li>Voice settings reachable from the demo screen.</li>
+        <li>No overlapping speech when the learner skips or replays.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Design constraints for the voice teacher</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Requirement</th><th>Reason</th><th>Implementation rule</th></tr></thead>
+      <tbody>
+        <tr><td>Friendly English, ages 3–8</td><td>Target audience.</td><td>Short sentences, positive tone, no jargon.</td></tr>
+        <tr><td>Slow and clear</td><td>Comprehension.</td><td>Default rate 0.9; allow slower in settings.</td></tr>
+        <tr><td>One instruction at a time</td><td>Reduce cognitive load.</td><td>Speak only on step changes, never every animation frame.</td></tr>
+        <tr><td>Offline only</td><td>Privacy and reliability.</td><td>Android TTS; no network voice service.</td></tr>
+        <tr><td>Synchronised captions</td><td>Accessibility and quiet environments.</td><td>Caption text follows the active step; toggle hides visually without breaking layout.</td></tr>
+        <tr><td>Never obstruct the drawing</td><td>Child needs to see the line.</td><td>Caption bar at the bottom; no modal over the stage.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><strong>Voice status: PARTIAL.</strong> Output works. The guided-teacher synchronization and caption UI are not implemented and must be treated as part of the Stage-1 work.</div>
+</section>
+
+<section id="s10">
+  <h2><span class="snum">10</span>Core App Features &amp; Data Flow</h2>
+  <p>The existing app already covers the main offline drawing loop. The audit found no evidence that the core player needed replacement; the safer strategy is to extend it in place.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Existing app surfaces</h4>
+      <ul>
+        <li>Home and category browsing.</li>
+        <li>Lesson player with step navigation.</li>
+        <li>Drawing canvas with undo, clear, and brush controls.</li>
+        <li>Progress and settings persistence.</li>
+        <li>Photo analysis, gallery import, and comparison.</li>
+        <li>Maker/custom lesson area.</li>
+        <li>Grown-ups gate.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Data flow</h4>
+      <ul>
+        <li><code>lessons.js</code> defines content.</li>
+        <li><code>shapes.js</code> turns codes into sampled paths.</li>
+        <li><code>app.js</code> renders the player and handles actions.</li>
+        <li><code>store.js</code> persists progress and images.</li>
+        <li><code>ai.js</code> evaluates the captured drawing locally.</li>
+        <li><code>Bridge.kt</code> supplies native file, camera, and speech operations.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Important state and API facts</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Item</th><th>Observed behavior</th><th>Implication</th></tr></thead>
+      <tbody>
+        <tr><td><code>DEF</code> defaults</td><td>Includes <code>rate:0.9</code>, <code>pitch:1.1</code>, <code>voice:true</code>, <code>sfx:true</code>, <code>big:false</code>, <code>reduced:false</code>, <code>cap:true</code>.</td><td>Caption support is already anticipated in settings.</td></tr>
+        <tr><td><code>S</code> state</td><td><code>settings</code>, <code>progress</code>, <code>customs</code>, <code>ink</code>.</td><td>Persistence is centralized.</td></tr>
+        <tr><td><code>speak()</code></td><td>Highlights words and calls <code>Voice.say</code>.</td><td>Do not reuse it inside the animation loop.</td></tr>
+        <tr><td><code>Shapes.sample(code, step)</code></td><td>Default step 3; cached by code and step.</td><td>Demo timing can reuse sampled point counts.</td></tr>
+        <tr><td><code>Shapes.svgPaths(codes, cls, extra)</code></td><td>Produces path markup in a 0–200 space.</td><td>Demo stage can use the same viewBox and path data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s11">
+  <h2><span class="snum">11</span>UI/UX &amp; Visual Design Readiness</h2>
+  <p>The existing UI is functional, but the requested Simply Draw–inspired transformation has not been applied. Stage-1 adds the new screens; Stage 2 is the app-wide visual system. The audit found the CSS entry point but no new screen styling.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Present today</h4>
+      <ul>
+        <li>Existing home, lesson, finish, photo, maker, and gate styles.</li>
+        <li>Responsive behavior and touch-sized controls in the existing app.</li>
+        <li>Settings for larger text and reduced motion.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Not present</h4>
+      <ul>
+        <li>Materials screen layout and illustration.</li>
+        <li>Immersive demo stage, progress bar, caption bar, and time labels.</li>
+        <li>Photo intro, camera staging overlay, and preview styling.</li>
+        <li>Body-class rules that hide tabs on immersive screens.</li>
+        <li>Confirmed <code>.done</code> and <code>.cur</code> path styling.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Stage-1 visual requirements</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Screen</th><th>Visual requirement</th><th>Interaction requirement</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>Friendly full-screen purple gradient, large pencil/paper illustration, very large YES/NO buttons.</td><td>One clear choice; voice prompt; no small targets.</td></tr>
+        <tr><td>B</td><td>Paper-like stage, animated path, clear progress, elapsed and total time, captions.</td><td>Play/pause, replay, done; no accidental exit.</td></tr>
+        <tr><td>C</td><td>Large camera icon, simple “take a picture” message.</td><td>Camera, gallery, skip/close.</td></tr>
+        <tr><td>D</td><td>Dark staging overlay, paper-position guide, translucent controls.</td><td>Capture, gallery, close; system camera handoff.</td></tr>
+        <tr><td>E</td><td>Large preview, retake and confirm, positive confirmation state.</td><td>Retake, use photo, save, continue.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn"><strong>Visual status: Stage 1 not started.</strong> The CSS file is unchanged at 107 lines. The planned rules must be appended after the existing final rule, then verified on the emulator and in print/small-screen layouts.</div>
+</section>
+
+<section id="s12">
+  <h2><span class="snum">12</span>Code Quality &amp; Static Analysis</h2>
+  <p>The codebase is compact and readable, with the main risk concentrated in one large web script and in the gap between source edits and the built artifact.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Positive findings</h4>
+      <ul>
+        <li>Syntax check passes.</li>
+        <li>Lint reports 0 errors.</li>
+        <li>Validation suite passes.</li>
+        <li>Shape engine and persistence are separated into their own files.</li>
+        <li>The manifest is privacy-conscious.</li>
+        <li>Rollback checkpoints exist.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Risk findings</h4>
+      <ul>
+        <li>One undeclared variable breaks navigation.</li>
+        <li>New screens are referenced but not registered.</li>
+        <li>Source and APK are out of sync.</li>
+        <li><code>Bridge.kt</code> references <code>DCApp</code>, but <code>DCApp.kt</code> is absent from the package directory; resolution is unverified.</li>
+        <li>Some runtime strings show console mojibake; display-only risk.</li>
+        <li>The project is not under Git; checkpoints are the rollback mechanism.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Why the P0 defect is unambiguous</h3>
+  <p>The earlier case-insensitive search found <code>var d</code> inside <code>starPop()</code>, which is a different lowercase variable. A case-sensitive check confirms that uppercase <code>D</code> is never declared. The only uppercase use is <code>if (D)</code> at <code>app.js:190</code> in <code>stopLessonActivity()</code>. Because <code>nav()</code> calls that helper first, the defect is on the hot path for both forward navigation and back navigation.</p>
+  <pre><code>74: function nav(name, args, replace) {
+75:   stopLessonActivity();
+...
+88: function back() {
+...
+91:   stopLessonActivity();</code></pre>
+  <div class="callout stop"><strong>Static quality gate: FAIL at runtime.</strong> Syntax and lint success do not compensate for a guaranteed <code>ReferenceError</code> on navigation. The fix is small, but it must be followed by a real runtime smoke test.</div>
+</section>
+<section id="s13">
+  <h2><span class="snum">13</span>Runtime, Device &amp; Test Evidence</h2>
+  <p>The emulator confirms that the installed package can launch, but it does not validate the current working tree. The installed APK is an older build; the source changes that introduce the demo flow have never been packaged or exercised on the device.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Device evidence</h4>
+      <ul>
+        <li>ADB serial <code>emulator-5554</code>, state <code>device</code>.</li>
+        <li>Model <code>sdk_gphone64_x86_64</code>; Android 16 / API 36.</li>
+        <li>Display 1080 × 1920.</li>
+        <li>Installed package <code>com.doodlecoach.app</code> 1.1.0 (2).</li>
+        <li>No fatal crash in the tested launch path.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Automation evidence</h4>
+      <ul>
+        <li>WebView content is not exposed through <code>uiautomator</code>.</li>
+        <li>Coordinate taps plus screen capture used for UI checks.</li>
+        <li>CDP helper <code>automation/cdp-eval.js</code> verified.</li>
+        <li>CDP forward must be recreated after app restart.</li>
+        <li>Screen-capture redirect through the shell corrupted images; direct pull used instead.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Test and check ledger</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Check</th><th>Phase</th><th>Result</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td>Connection and tooling checks</td><td>Prior</td><td><span class="pill pass">6 / 6 pass</span></td><td>Model, MCP, project root, target files, and shell verified.</td></tr>
+        <tr><td><code>node --check app.js</code></td><td>This audit</td><td><span class="pill pass">Exit 0</span></td><td>Syntax only; runtime navigation defect remains.</td></tr>
+        <tr><td><code>node tools/validate.js</code></td><td>Prior + this audit</td><td><span class="pill pass">PASS</span></td><td>40 / 200 / 120 / 377 confirmed.</td></tr>
+        <tr><td>Clean debug build</td><td>Prior</td><td><span class="pill pass">Success</span></td><td>Build completes in about 19 s on this host.</td></tr>
+        <tr><td><code>lintDebug</code></td><td>Prior</td><td><span class="pill pass">0 errors / 5 warnings</span></td><td>No lint error blocks the build.</td></tr>
+        <tr><td>Install and launch</td><td>Prior</td><td><span class="pill pass">Pass</span></td><td>Installed APK launches without a fatal error in the tested path.</td></tr>
+        <tr><td>APK embedded asset inspection</td><td>This audit</td><td><span class="pill fail">Mismatch</span></td><td>APK contains baseline <code>app.js</code>, not current source.</td></tr>
+        <tr><td>Route/renderer inspection</td><td>This audit</td><td><span class="pill fail">Fail</span></td><td>New destinations and actions are absent.</td></tr>
+        <tr><td>Guided demo A–E</td><td>Not run</td><td><span class="pill ni">0 / 5</span></td><td>Screens do not exist in the working tree.</td></tr>
+        <tr><td>40-lesson end-to-end demo</td><td>Not run</td><td><span class="pill unverified">Unverified</span></td><td>Depends on the missing engine.</td></tr>
+        <tr><td>Physical camera round-trip</td><td>Not run</td><td><span class="pill unverified">Unverified</span></td><td>Emulator cannot supply a real camera feed.</td></tr>
+        <tr><td>Final delivery checks</td><td>Not run</td><td><span class="pill ni">Absent</span></td><td>No final APK, digest, or delivery folder.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Captured artifacts</h3>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Baseline captures</h4>
+      <p><code>artifacts/before/</code> contains 10 PNGs, including home, art, grown-ups gate, maker, lesson, and drawing states. These document the pre-change UI and provide a visual rollback reference.</p>
+    </div>
+    <div class="panel">
+      <h4>After captures</h4>
+      <p><code>artifacts/after/</code> contains 3 PNGs, including a small and a full home capture plus a launch-verified frame. These are not a final release gallery because the guided demo is absent.</p>
+    </div>
+  </div>
+  <div class="callout"><strong>Runtime gate: INCOMPLETE.</strong> The only honest runtime claim is that the installed older APK launches. The current source has not been built, installed, or demo-tested.</div>
+</section>
+
+<section id="s14">
+  <h2><span class="snum">14</span>Security, Privacy &amp; Permissions</h2>
+  <p>The static posture is appropriately conservative for a children’s app: no network permission, no camera permission, local assets, and backup disabled. The remaining work is to preserve that posture while adding the camera handoff and photo flow.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Positive controls</h4>
+      <ul>
+        <li>No <code>INTERNET</code> permission declared.</li>
+        <li>No <code>CAMERA</code> permission; capture uses a system intent.</li>
+        <li><code>allowBackup="false"</code>.</li>
+        <li>Backup and data-extraction rules present.</li>
+        <li>WebView metrics opt-out configured.</li>
+        <li>Local asset loading with a content security policy.</li>
+        <li>No ads, analytics, or cloud AI dependency declared.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Residual privacy questions</h4>
+      <ul>
+        <li>Where temporary camera images live and when they are deleted.</li>
+        <li>Whether gallery imports are copied or referenced.</li>
+        <li>Whether any third-party TTS engine transmits text; this is outside the app’s control.</li>
+        <li>Whether exported images contain metadata that should be stripped.</li>
+        <li>Whether all photo data remains local after process death.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Declared permissions and intents</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Item</th><th>Declaration</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td>Network</td><td>No <code>android.permission.INTERNET</code>.</td><td><span class="pill pass">Strong offline default</span></td></tr>
+        <tr><td>Camera</td><td>No <code>android.permission.CAMERA</code>.</td><td><span class="pill pass">Avoids direct hardware access</span></td></tr>
+        <tr><td>Capture query</td><td><code>IMAGE_CAPTURE</code> intent query.</td><td><span class="pill partial">Requires runtime validation</span></td></tr>
+        <tr><td>TTS query</td><td><code>TTS_SERVICE</code> intent query.</td><td><span class="pill pass">Needed for offline speech discovery</span></td></tr>
+        <tr><td>Gallery query</td><td><code>GET_CONTENT</code> intent query.</td><td><span class="pill pass">User-mediated selection</span></td></tr>
+        <tr><td>Backup</td><td><code>allowBackup="false"</code> with rules.</td><td><span class="pill pass">Reduces unintended data export</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn"><strong>Privacy claim to preserve:</strong> children’s drawings and photos stay on the device. Do not add analytics, cloud photo analysis, remote TTS, ad SDKs, or a network permission without an explicit product decision and a new privacy review.</div>
+</section>
+
+<section id="s15">
+  <h2><span class="snum">15</span>Build, Test &amp; Evidence Summary</h2>
+  <p>This section separates what was actually observed from what is merely expected. It is the evidence base for the defect register and the release decision.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Observed in this audit</h4>
+      <ul>
+        <li>Source hashes and sizes for all key files.</li>
+        <li>Lesson totals re-derived from source.</li>
+        <li>Syntax check exit 0.</li>
+        <li>Lint report 0 errors / 5 warnings.</li>
+        <li>APK embedded asset hash and size mismatch.</li>
+        <li>Missing screens, renderers, and actions.</li>
+        <li>Undeclared <code>D</code> at the navigation hot path.</li>
+        <li>No <code>FINAL_DELIVERY</code> directory.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Observed earlier, not re-run</h4>
+      <ul>
+        <li>Clean assemble and install.</li>
+        <li>Lint task completion.</li>
+        <li>Launch without fatal error in the tested path.</li>
+        <li>Baseline and after screenshots.</li>
+        <li>Nine Stage-1 source edits.</li>
+        <li>Validator pass.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Release-integrity facts</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Fact</th><th>Value</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Current source <code>app.js</code></td><td>63,525 B · <code>06DEB1A8…A280</code></td><td>Contains the Stage-1 edits and the missing-demo references.</td></tr>
+        <tr><td>APK embedded <code>app.js</code></td><td>63,037 B · <code>9D4DEADF…C012</code></td><td>Equals the baseline, not the current source.</td></tr>
+        <tr><td>APK file</td><td>2,749,468 B · <code>D570CADA…FD1</code></td><td>Built before the current edits; not a final artifact.</td></tr>
+        <tr><td>APK build time</td><td>09:19:03</td><td>Predates the current source state.</td></tr>
+        <tr><td>Manifest hash</td><td><code>6B32D36D…3BA2</code></td><td>Changed from the baseline manifest; must be rebuilt into the final APK.</td></tr>
+        <tr><td>Lint</td><td>0 errors / 5 warnings</td><td>Warnings are not the release blocker; runtime defects are.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout stop"><strong>Evidence gate: FAIL for release.</strong> A stale APK plus a runtime-broken source plus missing demo screens cannot support a “finished” claim, regardless of the passing content validator.</div>
+</section>
+
+<section id="s16">
+  <h2><span class="snum">16</span>Defect Register</h2>
+  <p>Eleven defects are recorded: two P0, three P1, three P2, and three P3. The P0 items must be fixed before any new feature work is accepted as complete.</p>
+  <div class="kpis">
+    <div class="kpi bad"><div class="n">2</div><div class="l">P0 critical</div><div class="s">Runtime + missing engine</div></div>
+    <div class="kpi warn"><div class="n">3</div><div class="l">P1 high</div><div class="s">Parity + camera + verification</div></div>
+    <div class="kpi"><div class="n">3</div><div class="l">P2 medium</div><div class="s">Docs, warnings, display text</div></div>
+    <div class="kpi"><div class="n">3</div><div class="l">P3 low</div><div class="s">CSS, clutter, no Git</div></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ID</th><th>Severity</th><th>Defect</th><th>Evidence</th><th>Impact</th><th>Required remediation</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">P0-01</td><td><span class="pill fail">P0</span></td><td>Undeclared <code>D</code> in <code>stopLessonActivity()</code>.</td><td><code>app.js:190</code> reads <code>D</code>; no declaration exists; called by <code>nav()</code> and <code>back()</code>.</td><td>Navigation can throw <code>ReferenceError</code> on the first route change.</td><td>Declare the demo state object before use, or guard with a safe existence check. Add a navigation smoke test.</td><td>Open</td></tr>
+        <tr><td class="mono">P0-02</td><td><span class="pill fail">P0</span></td><td>Guided demo screens, renderers, and actions absent.</td><td><code>SCREENS</code> lacks <code>intro</code>, <code>demo</code>, <code>photoIntro</code>, <code>camera</code>; <code>renderPreview</code> and all A–E actions absent.</td><td>Routes lead to unknown screens; no guided demo exists.</td><td>Insert the A–E engine at the verified anchor and register every screen and action.</td><td>Open</td></tr>
+        <tr><td class="mono">P1-01</td><td><span class="pill partial">P1</span></td><td>APK and source are out of sync.</td><td>APK asset 63,037 B / <code>9D4DEADF…</code>; source 63,525 B / <code>06DEB1A8…</code>.</td><td>Installed app cannot represent or test current source.</td><td>Rebuild after P0 fixes; install; record the new APK digest.</td><td>Open</td></tr>
+        <tr><td class="mono">P1-02</td><td><span class="pill partial">P1</span></td><td>No in-app camera preview by design.</td><td>No CAMERA permission; capture delegated to system intent.</td><td>Screen D cannot show a live feed; experience depends on the external camera app.</td><td>Document Screen D as an honest staging screen; test the intent round-trip; do not add a permission without approval.</td><td>Accepted constraint</td></tr>
+        <tr><td class="mono">P1-03</td><td><span class="pill partial">P1</span></td><td>A–E cannot be verified until implemented.</td><td>Zero of five screens exist.</td><td>No end-to-end demo evidence; release claim unsupported.</td><td>Implement, build, install, and run a five-screen smoke test on API 36.</td><td>Open</td></tr>
+        <tr><td class="mono">P2-01</td><td><span class="pill ni">P2</span></td><td>Release documentation incomplete.</td><td>7 of 17 required documents present; 10 missing.</td><td>No consolidated test, defect, privacy, coverage, or final release record.</td><td>Create the missing reports after testing; do not fabricate results.</td><td>Open</td></tr>
+        <tr><td class="mono">P2-02</td><td><span class="pill ni">P2</span></td><td>Five lint warnings remain.</td><td><code>lint-results-debug.txt</code> reports 0 errors / 5 warnings.</td><td>Not a runtime blocker, but weakens release hygiene.</td><td>Review warnings; fix safe items; record accepted exceptions.</td><td>Open</td></tr>
+        <tr><td class="mono">P2-03</td><td><span class="pill ni">P2</span></td><td>Some runtime console text shows mojibake.</td><td>Observed display-only corruption in console output.</td><td>Makes diagnostics harder; not proven to affect UI.</td><td>Confirm the UI is correct; fix the logging/encoding path if needed.</td><td>Open</td></tr>
+        <tr><td class="mono">P3-01</td><td><span class="pill ni">P3</span></td><td>Stage-1 CSS not appended.</td><td><code>styles.css</code> remains 107 lines with no A–E rules.</td><td>New screens would render unstyled if implemented now.</td><td>Append the scoped Stage-1 CSS and verify responsive/print behavior.</td><td>Open</td></tr>
+        <tr><td class="mono">P3-02</td><td><span class="pill ni">P3</span></td><td>Checkpoint folders create clutter.</td><td>One checkpoint contains 566 files; another contains 49.</td><td>Noise in inventory and potential confusion about the source of truth.</td><td>Keep checkpoints until final acceptance; then archive or prune deliberately.</td><td>Accepted</td></tr>
+        <tr><td class="mono">P3-03</td><td><span class="pill ni">P3</span></td><td>Project is not under Git.</td><td>Repository check reports no Git repository.</td><td>Rollback depends on manual checkpoints; change history is weaker.</td><td>Continue checkpoint discipline for this task; consider Git initialization only with approval.</td><td>Accepted</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="s17">
+  <h2><span class="snum">17</span>Documentation &amp; Delivery Readiness</h2>
+  <p>The project has useful engineering notes, but it does not yet have the release evidence package a finished app needs. Seven required documents exist; ten are missing. The delivery folder is absent.</p>
+  <div class="kpis">
+    <div class="kpi ok"><div class="n">7</div><div class="l">Present</div><div class="s">Existing project docs</div></div>
+    <div class="kpi bad"><div class="n">10</div><div class="l">Missing</div><div class="s">Release evidence</div></div>
+    <div class="kpi warn"><div class="n">41%</div><div class="l">Doc coverage</div><div class="s">7 of 17 required</div></div>
+    <div class="kpi bad"><div class="n">0</div><div class="l">Delivery folders</div><div class="s">No final package</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4>Present (7)</h4>
+      <ul>
+        <li><code>README.md</code></li>
+        <li><code>END_TO_END_GUIDE.md</code></li>
+        <li><code>RELEASE_TEST_CHECKLIST.md</code></li>
+        <li><code>INSTALL_ON_PHONE.md</code></li>
+        <li><code>LESSON_CATALOG.md</code></li>
+        <li><code>BUILD_STATUS.txt</code></li>
+        <li><code>IMPLEMENTATION_CHANGELOG.md</code></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Missing (10)</h4>
+      <ul>
+        <li><code>ENVIRONMENT_SETUP_REPORT.md</code></li>
+        <li><code>TEST_RESULTS.md</code></li>
+        <li><code>FINAL_RELEASE_REPORT.md</code></li>
+        <li><code>KNOWN_ISSUES.md</code></li>
+        <li><code>AUTOMATION_TEST_GUIDE.md</code></li>
+        <li><code>UI_UX_CHANGELOG.md</code></li>
+        <li><code>DEFECT_REGISTER.md</code></li>
+        <li><code>PRIVACY_AND_PERMISSIONS_REPORT.md</code></li>
+        <li><code>LESSON_COVERAGE_REPORT.md</code></li>
+        <li><code>DOODLECOACH_COMPLETE_PROJECT_REPORT.docx</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Planned final delivery structure</h3>
+  <pre><code>FINAL_DELIVERY/
+  APK/
+    DoodleCoach-Final.apk
+    SHA256SUM.txt
+  REPORTS/
+  TESTING/
+    Test screenshots/
+    Test logs/
+  DOCUMENTATION/
+  SCREENSHOTS/
+    Before/
+    After/</code></pre>
+  <p><strong>Rule:</strong> the APK must not be copied into <code>FINAL_DELIVERY</code> or called “final” until it has been rebuilt from the completed source, installed, smoke-tested, and hashed.</p>
+
+  <h3>Other project assets</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Asset</th><th>State</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Baseline folder</td><td><span class="pill pass">Present</span></td><td><code>_baseline_original</code> with 34 files; must never be overwritten.</td></tr>
+        <tr><td>Pre-change checkpoint</td><td><span class="pill pass">Present</span></td><td><code>_checkpoint_before_changes_20261213-021527</code> with 566 files.</td></tr>
+        <tr><td>Simply Draw checkpoint</td><td><span class="pill pass">Present</span></td><td><code>_checkpoint_before_simplydraw_20261213-110012</code> with 49 files.</td></tr>
+        <tr><td>Existing design report</td><td><span class="pill pass">Present</span></td><td><code>CAMERA_AND_VOICE_FEATURE_DESIGN.md</code>.</td></tr>
+        <tr><td>Existing error audit</td><td><span class="pill pass">Present</span></td><td><code>ERROR_AUDIT_REPORT.md</code>.</td></tr>
+        <tr><td>Final delivery package</td><td><span class="pill ni">Absent</span></td><td>No <code>FINAL_DELIVERY</code> directory.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s18">
+  <h2><span class="snum">18</span>Recommendation &amp; Approval Gate</h2>
+  <p>The correct next step is not a cosmetic pass and not a final packaging claim. It is a small, controlled Stage-1 completion: fix the navigation defect, insert the A–E engine, style the screens, rebuild, install, and prove the flow on the emulator.</p>
+  <div class="callout stop"><strong>Decision requested: approve Stage-1 implementation.</strong> No source changes have been made during this audit. The gate stays closed until approval is explicit.</div>
+
+  <h3>Recommended sequence</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Step</th><th>Action</th><th>Exit condition</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Fix <strong>P0-01</strong>: declare the demo state object or guard the <code>if (D)</code> read in <code>stopLessonActivity()</code>.</td><td>Navigation no longer throws; source still passes syntax check.</td></tr>
+        <tr><td>2</td><td>Insert the A–E engine at the verified anchor before the MAKER block.</td><td><code>SCREENS.intro/demo/photoIntro/camera</code> and all required actions exist.</td></tr>
+        <tr><td>3</td><td>Append the Stage-1 CSS scoped to the new body classes.</td><td>No regression to existing screens; immersive screens hide tabs.</td></tr>
+        <tr><td>4</td><td>Run static checks and validator.</td><td><code>node --check</code> exit 0; 40 / 200 / 120 / 377 preserved.</td></tr>
+        <tr><td>5</td><td>Build, install, and launch the new APK.</td><td>New APK timestamp and digest recorded; install succeeds.</td></tr>
+        <tr><td>6</td><td>Run the A–E smoke path on API 36.</td><td>Open → materials → demo → draw → finish → photo intro → camera → preview → save, without fatal error.</td></tr>
+        <tr><td>7</td><td>Capture evidence and update the changelog.</td><td>Screenshots/logs saved; claims limited to what was observed.</td></tr>
+        <tr><td>8</td><td>Only then proceed to Stage 2 visual redesign.</td><td>Stage-1 gate accepted; no unexplained regressions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What must not happen</h3>
+  <ul>
+    <li>Do not distribute the current stale APK as final.</li>
+    <li>Do not add a CAMERA permission or a network permission to work around the design.</li>
+    <li>Do not delete or overwrite <code>_baseline_original</code> or the checkpoints.</li>
+    <li>Do not claim the demo works before the five screens exist and are tested.</li>
+    <li>Do not replace the existing app with a parallel project.</li>
+    <li>Do not invent test results or completion percentages.</li>
+  </ul>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4>Approval option A — recommended</h4>
+      <p>Approve Stage-1 completion now: fix P0-01, insert A–E, style, build, install, smoke-test, and report back before Stage 2.</p>
+    </div>
+    <div class="panel">
+      <h4>Approval option B — hold</h4>
+      <p>Keep the project read-only and request a narrower review, a different visual direction, or a revised screen specification before any code changes.</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+    <a class="btn ghost" href="#s1">Back to top</a>
+  </div>
+  <p class="tiny" style="margin-top:14px">Audit completed 13 December 2026. Prepared under a read-only mandate. This report is an evidence summary, not a certification of release quality.</p>
+</section>
+
+<section id="apA">
+  <h2><span class="snum">A</span>Appendix A — Full Digests</h2>
+  <p>SHA-256 values observed for the key artifacts reviewed in this audit.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Artifact</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        <tr><td>Current <code>app.js</code></td><td class="mono">06DEB1A845A41F9AD832CB11E9FACEB674436BC01E8487FE52F4F8CC571EA280</td></tr>
+        <tr><td>Current <code>voice.js</code></td><td class="mono">D3BD11C7AD2A1A8453B81BC3B334068DB3E9B968119861CF9828EFE357367EEE</td></tr>
+        <tr><td><code>MainActivity.kt</code></td><td class="mono">FC6E09CD32657311434483540B202EA36ED2C9D8DEE3628FFA2E0F757689A880</td></tr>
+        <tr><td><code>Bridge.kt</code></td><td class="mono">BD4D72673B69AC3D57243FE2D66DA5970BAAFA72E0ED5CD815DF3042FEE292CF</td></tr>
+        <tr><td><code>AndroidManifest.xml</code></td><td class="mono">6B32D36D9740DD7894F6BC3DC4CA0DF2D032444C93FB3593657FCE70D4803BA2</td></tr>
+        <tr><td>Current APK</td><td class="mono">D570CADAB56FA6F13F16A3DA278B8B08FEACF9FE9F5DE14AA6E576F9E2003FD1</td></tr>
+        <tr><td>APK embedded <code>app.js</code></td><td class="mono">9D4DEADF3D454161920F4B51AB3801D97BB7E2B8DED27F02EAC028677503C012</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="apB">
+  <h2><span class="snum">B</span>Appendix B — File Map</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Path</th><th>Role</th><th>Audit note</th></tr></thead>
+      <tbody>
+        <tr><td><code>app/src/main/assets/www/app.js</code></td><td>Router, screens, actions, player</td><td>942 lines; A–E block absent; P0-01 at line 190.</td></tr>
+        <tr><td><code>app/src/main/assets/www/styles.css</code></td><td>Visual system</td><td>107 lines; unchanged.</td></tr>
+        <tr><td><code>app/src/main/assets/www/index.html</code></td><td>Web shell</td><td>Local assets; CSP; file inputs.</td></tr>
+        <tr><td><code>app/src/main/assets/www/lessons.js</code></td><td>Lesson data</td><td>40 lessons / 200 steps / 120 prompts.</td></tr>
+        <tr><td><code>app/src/main/assets/www/shapes.js</code></td><td>Shape vocabulary</td><td>377 codes; 0–200 space.</td></tr>
+        <tr><td><code>app/src/main/assets/www/voice.js</code></td><td>TTS helper</td><td><code>estMs</code>; <code>say</code>; <code>stop</code>.</td></tr>
+        <tr><td><code>app/src/main/assets/www/ai.js</code></td><td>Photo analysis</td><td>Local heuristic path.</td></tr>
+        <tr><td><code>app/src/main/assets/www/store.js</code></td><td>Persistence</td><td>Progress, settings, image storage.</td></tr>
+        <tr><td><code>app/src/main/java/com/doodlecoach/app/MainActivity.kt</code></td><td>Native host</td><td>Camera result and WebView lifecycle.</td></tr>
+        <tr><td><code>app/src/main/java/com/doodlecoach/app/Bridge.kt</code></td><td>JS bridge</td><td>References <code>DCApp</code>; source absent.</td></tr>
+        <tr><td><code>app/src/main/AndroidManifest.xml</code></td><td>App manifest</td><td>No INTERNET; no CAMERA.</td></tr>
+        <tr><td><code>app/build.gradle.kts</code></td><td>App build</td><td>SDK 36; min 26; Java 17.</td></tr>
+        <tr><td><code>tools/validate.js</code></td><td>Static validator</td><td>Writes nothing; totals pass.</td></tr>
+        <tr><td><code>automation/cdp-eval.js</code></td><td>CDP helper</td><td>Verified for WebView evaluation.</td></tr>
+        <tr><td><code>artifacts/before/</code></td><td>Baseline screenshots</td><td>10 PNGs.</td></tr>
+        <tr><td><code>artifacts/after/</code></td><td>Post-change screenshots</td><td>3 PNGs; not a final gallery.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="apC">
+  <h2><span class="snum">C</span>Appendix C — Commands &amp; Environment</h2>
+  <pre><code>node --check app.js
+node tools/validate.js
+.\gradlew.bat assembleDebug --console=plain
+.\gradlew.bat lintDebug --console=plain
+adb -s emulator-5554 install -r app\build\outputs\apk\debug\app-debug.apk
+adb -s emulator-5554 shell am force-stop com.doodlecoach.app
+adb -s emulator-5554 shell monkey -p com.doodlecoach.app -c android.intent.category.LAUNCHER 1
+adb -s emulator-5554 forward tcp:9222 localabstract:webview_devtools_remote_&lt;PID&gt;
+node automation\cdp-eval.js "location.href"</code></pre>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Host</h4>
+      <ul>
+        <li>Windows 10 amd64; PowerShell 5.1.</li>
+        <li>JDK 21; Node 26.13.1; npm 11.20.0.</li>
+        <li>Android SDK <code>E:\Android\Sdk</code>.</li>
+        <li>ADB <code>E:\Project\Tools\Android\platform-tools\adb.exe</code>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Emulator</h4>
+      <ul>
+        <li>AVD <code>DoodleCoach_Pixel_API36</code>; serial <code>emulator-5554</code>.</li>
+        <li>Android 16 / API 36; 1080 × 1920.</li>
+        <li>WebView not exposed to <code>uiautomator</code>.</li>
+        <li>Use coordinate taps and CDP for deep UI checks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="apD">
+  <h2><span class="snum">D</span>Appendix D — Limitations &amp; Open Questions</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h4>Audit limitations</h4>
+      <ul>
+        <li>No physical-device camera test was possible.</li>
+        <li>The full 40-lesson journey was not manually replayed.</li>
+        <li>Images were not visually reviewed by the auditor; pixel/log evidence used.</li>
+        <li>Some prior test results are cited from existing logs, not re-executed.</li>
+        <li>Lint warnings were counted but not individually remediated.</li>
+        <li>The report is a status audit, not a certification.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Open questions for approval</h4>
+      <ul>
+        <li>Should Screen D remain a system-camera staging screen without a CAMERA permission?</li>
+        <li>Is the planned five-screen flow the final UX, or should A–E be reordered?</li>
+        <li>Should the caption/voice settings live on B, in global settings, or both?</li>
+        <li>Should Stage 2 begin immediately after the Stage-1 gate, or wait for a design review?</li>
+        <li>Should the project be placed under Git before further changes?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><strong>Bottom line.</strong> DoodleCoach has the content and much of the engine, but it is not finished. Fix the two P0 issues, complete A–E, rebuild, and prove the flow before making any release claim.</div>
+</section>
+
+</main>
+<footer class="wrap">
+  <p class="footer-note">DoodleCoach 1.1.0 · Current Status Audit · Read-only · 13 December 2026</p>
+</footer>
+<button class="top" id="topBtn" type="button" aria-label="Back to top">Top</button>
+<style>
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.btn{display:inline-block;border:1px solid var(--violet);background:var(--violet);color:#fff;border-radius:10px;padding:10px 14px;font:700 12.5px/1 inherit;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--violet-d);text-decoration:none}
+.btn.ghost{background:#fff;color:var(--violet-d);border-color:#d9d5ff}
+</style>
+<script>
+(function () {
+  var progress = document.getElementById('progress');
+  var topBtn = document.getElementById('topBtn');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = h.scrollTop || document.body.scrollTop;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    topBtn.classList.toggle('show', y > 600);
+    var current = sections[0];
+    sections.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= 120) current = s;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+
+  document.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var filters = document.getElementById('featureFilters');
+  if (filters) {
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      filters.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); });
+      btn.classList.add('on');
+      var f = btn.getAttribute('data-filter');
+      document.querySelectorAll('#featureTable tbody tr').forEach(function (tr) {
+        tr.style.display = (f === 'all' || tr.getAttribute('data-status') === f) ? '' : 'none';
+      });
+    });
+  }
+
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  });
+})();
+</script>
+</body>
+</html>
